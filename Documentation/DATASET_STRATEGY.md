@@ -43,17 +43,17 @@ The generator produces normal background activity for most villages and an engin
 
 **Labelling rule.** Every synthetic file, screen, and report derived from it is marked **DEMO / SIMULATED DATA** so no output can be mistaken for a real-world claim. This restates the boundary in D-007/D-008 at the level of the data itself.
 
-## 4. Public datasets — candidates and honest verification status
+## 4. Verified Public Datasets (Updated 2027-01-01, `D-014`)
 
-Real public datasets are useful for two limited purposes: to inform the structure of the synthetic data (realistic symptom sets, attribute ranges) and, optionally, to sanity-check a classifier on genuinely collected data. They are **candidates, not commitments**, and are recorded here with honest verification status so an unverified source is never presented as verified. The distinction that matters: some of these are cited by the verified papers in `LITERATURE_REVIEW.md`; others are common in practice but are **not** vouched for by any of the eight papers and must be checked independently before use.
+Following Review 2 reconciliation (`REVIEW2_RECONCILIATION.md` §5.2), patient-level ML training/evaluation uses verified, open-licensed clinical datasets while community outbreak demonstration uses strictly segregated `DEMO / SIMULATED DATA` (`data/demo/`, `ai/community_analysis/`). Unverified Kaggle/Hugging Face symptom tables are **excluded**.
 
-| Candidate dataset | Possible use | Verification status |
-|---|---|---|
-| UCI Chronic Kidney Disease dataset (≈400 records, 25 attributes) | Reference for structured symptom/attribute → condition classification; classifier sanity-check | Used by a verified Tier-1 paper (paper 2 in `LITERATURE_REVIEW.md`); provenance is credible, but licence/terms to be confirmed before any use |
-| Italian Civil Protection COVID-19 time-series | Reference for realistic spatio-temporal increase shapes | Used by a verified Tier-1 paper (paper 3); real, but real-world and not needed for the demo — synthetic data is preferred |
-| Kaggle-style symptom–disease sets (e.g. ~132 symptoms / ~41 diseases) | Convenient symptom vocabulary and label set for the patient-level model | **NOT verified by any of the 8 papers.** Provenance, licence, and label quality must be independently checked before use; do not cite as evidence |
-
-The recommendation is to **build the MVP on synthetic data** and treat public datasets as optional inputs whose provenance is checked first. Choosing any of them is O-05 and is deferred.
+| Dataset | Local Path & Source | License | Role & Verification Status |
+|---|---|---|---|
+| **WHO-IMCI Tanzania Outpatient Fever Cohort** (`1,005` encounters; `641` deduplicated across 5 conditions) | `data/who_clinical/feverstudyanalnew.dta` (`10.5281/zenodo.166713`) | **CC BY 4.0** | **Primary Deliverable A training/evaluation dataset** (Swiss TPH / *NEJM* 2014). |
+| **Thai Outpatient ILI Cohort** (`4,568` encounters) | `data/who_clinical/thai_influenza_plos.csv` (`10.5281/zenodo.4938859`) | **CC0 1.0** | Supplementary peer-reviewed respiratory/ILI reference. |
+| **WHO GHO Surveillance Indicators** (Malaria, Measles, TB, Diphtheria, Leprosy, Polio — `IND`/`TZA`) | `data/who_surveillance/*.json` (`ghoapi.azureedge.net`) | **WHO Open Data** | Official WHO macro epidemiological surveillance context. |
+| **UCI Chronic Kidney Disease** (`399` valid parsed records, `25` attributes) | `data/uci_ckd/Chronic_Kidney_Disease/chronic_kidney_disease.arff` | **CC BY 4.0** | Verified Paper 2 classifier sanity-check (`ai/sanity_benchmarks.py`). |
+| **Italian Civil Protection COVID-19 Regional Time-Series** (`37,401` rows, `21` regions) | `data/italian_covid_ts/dpc-covid19-ita-regioni.csv` (`pcm-dpc/COVID-19`) | **CC BY 4.0** | Verified Paper 3 spatio-temporal anomaly sanity-check (`ai/sanity_benchmarks.py`). |
 
 ## 5. Data volume and scale
 
@@ -67,7 +67,7 @@ Synthetic data is always labelled **DEMO / SIMULATED DATA** (D-008). No real per
 
 ## 7. Decision status
 
-Open item **O-05 (dataset) remains open.** What is settled is the *approach*: synthetic-first, demo-scale, clearly labelled, with public datasets as verification-gated optional inputs. What is not settled is the exact generator design and whether any public dataset is adopted for classifier sanity-checking; both will be resolved alongside O-04 (model) once the classifier candidates in `AI_METHODOLOGY.md` are evaluated.
+Open item **O-05 is closed by `D-014` (`2027-01-01`)**: Deliverable A uses the verified CC BY 4.0 WHO-IMCI Tanzania Fever Cohort (`10.5281/zenodo.166713`) with Paper 2/3 sanity benchmarks and official WHO GHO surveillance context, while community outbreak demonstration fixtures (`data/demo/`, `ai/community_analysis/`) remain strictly synthetic **`DEMO / SIMULATED DATA`**.
 
 ---
 

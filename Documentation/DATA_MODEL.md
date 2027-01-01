@@ -139,8 +139,8 @@ erDiagram
 
 ### 3.5 AnalysisResult
 **Purpose:** The patient-level AI output for one `HealthRecord`: the ranked possible conditions, their confidence, and a human-readable explanation (FR-AI-01…03, NFR-07).
-**Key fields:** `result_id`, `record_ref`, `model_version`, `generated_at`, `suggestions` (list of `{possible_condition_ref, confidence}`), `explanation`.
-**Relationships:** Belongs to one `HealthRecord`; references one or more `PossibleCondition`s. Carries no authority to act — it is decision support only.
+**Key fields:** `result_id`, `record_ref`, `schema_version`, `model_version`, `status` (`ok` / `uncertain` / `insufficient_information`), `generated_at`, `suggestions` / `possible_conditions` (top `<= 3` `{condition_id, label, syndrome_group, score}`), `contributing_symptoms`, `score_type` (`uncalibrated_model_score`), and `notice`.
+**Relationships:** Belongs to one `HealthRecord`; references one or more `PossibleCondition`s. Carries no authority to act — it is decision support only. Persisting `contributing_symptoms`, `model_version`, and `schema_version` with the synchronized visit ensures point-of-care explainability survives synchronization (resolving `REVIEW2_RECONCILIATION.md` §7).
 
 ### 3.6 Case
 **Purpose:** The normalised epidemiological unit used for community analysis, derived from a `HealthRecord`. Keeping `Case` separate from `HealthRecord` decouples analysis from raw field data and from sync concerns; typically one case per record.

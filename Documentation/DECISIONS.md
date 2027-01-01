@@ -16,9 +16,9 @@ This is the record of decisions that shape GramCare. It exists so that choices �
 
 ## 2. Status snapshot
 
-**Finalized (agreed baseline):** project name; core problem; core vision; the offline-first concept; the health-worker mobile-application concept; patient and symptom recording; local/offline storage; the synchronization concept; AI-assisted symptom analysis; community-level disease monitoring; temporal analysis; geographic analysis; the case-cluster concept; the dashboard concept; potential outbreak alerts; the medical-authority decision-support role; the conceptual architecture; the MVP direction; and the research-gap direction.
+**Finalized (agreed baseline + Review 2/ML updates):** project name; core problem; core vision; the offline-first concept; the health-worker mobile-application concept; patient and symptom recording; local/offline storage (Flutter); central PostgreSQL + Node.js/Express backend; React + Recharts + Leaflet dashboard; on-device AI (`RandomForest_20_d8_balanced` via `scikit-learn -> m2cgen -> Dart`, `D-013`); verified clinical/WHO/benchmark datasets + `DEMO / SIMULATED DATA` separation (`D-014`); explainable community pattern detection (`D-015`); potential outbreak alerts; the medical-authority decision-support role; and the research-gap direction.
 
-**Deliberately not finalized (open):** the exact programming language and framework; the database; the cloud provider; the AI model; the dataset; the GIS technology; the synchronization technology and conflict-resolution strategy; the graph database and graph algorithm; the exact outbreak-detection algorithm; the final UI; and the deployment architecture.
+**Remaining open implementation items:** local storage engine choice (`O-02`: Hive vs sqflite), synchronization conflict-resolution rule (`O-07`), and final mobile/dashboard UI polish (`O-10`).
 
 Keeping the second list open is itself a decision (see D-001).
 
@@ -79,23 +79,35 @@ Keeping the second list open is itself a decision (see D-001).
 **Rationale:** A complete, explainable system is worth more for this project than an unfinished complex one. See `MVP_SCOPE.md`.
 **Status:** Active.
 
+### D-012 — Commit Review 2 implementation stack (2027-01-01)
+**Decision:** Supersede D-001's review-stage neutrality with the Review 2 stack: Flutter/Dart mobile app, Node.js + Express sync API, PostgreSQL central store, React + Recharts + Leaflet monitoring dashboard, and deferral of Neo4j/graph databases (`O-08`).
+**Rationale:** Requirements, methodology, and prototype constraints are established; locking the stack enables implementation across mobile, backend, and ML teams.
+**Status:** Active — closes `O-01`, `O-03`, `O-06`, `O-08`, `O-11` (and narrows `O-02`, `O-07`, `O-10`).
+
+### D-013 — Select regularized balanced Random Forest exported via m2cgen → Dart (`O-04`, 2027-01-01)
+**Decision:** Adopt `RandomForest_20_d6_leaf10_balanced` (`gramcare-symptoms-v1.2`, `n_estimators=20`, `max_depth=6`, `min_samples_leaf=10`, `class_weight="balanced"`) trained in scikit-learn across 45 WHO-IMCI clinical/exam/demographic features with tri-state unknown encoding (`0.5`) and exported to zero-dependency Dart via `m2cgen`.
+**Rationale:** Enforcing `min_samples_leaf=10` across the 6x-augmented training set and `max_depth=6` cuts 5-fold CV train-vs-val macro-F1 overfitting gap from `0.160` to `0.0552` (`cv5_val_acc=0.7962`, `cv5_val_macro_f1=0.7372`), maintains strong held-out generalization (`0.8217` accuracy, `0.7376` macro-F1, `0.9690` top-3 accuracy), and compresses the native Dart bundle to `117.53 KB` with exact Python-vs-Dart parity (`<= 1e-6`).
+**Status:** Active — closes `O-04`.
+
+### D-014 — Adopt verified WHO / peer-reviewed clinical datasets for ML and segregated synthetic fixtures for demo (`O-05`, 2027-01-01)
+**Decision:** Train and evaluate Deliverable A on the WHO-IMCI-aligned Tanzania Outpatient Fever Cohort (`10.5281/zenodo.166713`, CC BY 4.0) with official WHO GHO surveillance indicators (`data/who_surveillance/`) and Paper 2/3 benchmarks (`data/uci_ckd/`, `data/italian_covid_ts/`) for cross-checks; keep community outbreak fixtures strictly segregated as `DEMO / SIMULATED DATA` in `data/demo/` and `ai/community_analysis/`.
+**Rationale:** Avoids unverified synthetic/Hugging Face symptom tables while preserving strict separation between clinical evaluation and prototype outbreak demonstration.
+**Status:** Active — closes `O-05`.
+
+### D-015 — Adopt explainable moving-baseline + spatial-syndrome clustering detection (`O-09`, 2027-01-01)
+**Decision:** Implement Deliverable B using deterministic `visit_id` / episode deduplication, a 3-week moving baseline with a small-count floor (`2.0`), `2.0x` relative increase + minimum `6`-case trigger, and Haversine spatial clustering (`<= 10.0 km`) within matching `syndrome_group`s.
+**Rationale:** Transparent, deterministic under sync retries/late uploads/missing coordinates, directly portable to PostgreSQL/Node.js, and verified on both the canonical demo oracle and Italian Civil Protection early-wave data.
+**Status:** Active — closes `O-09`.
+
 ## 4. Open decisions to resolve
 
-The following remain to be decided, informed by the literature, dataset availability, device limitations, model complexity, development time, team skills, and MVP requirements. Owners and target dates are to be assigned by the team.
+The following residual items remain to be finalized during mobile/backend integration:
 
-| ID | Open decision | Depends on |
-|----|---------------|-----------|
-| O-01 | Programming language and app framework | Team skills, device limits, offline support |
-| O-02 | Local and central database | Data model, sync strategy |
-| O-03 | Cloud provider (if any) | Deployment needs, cost, timeline |
-| O-04 | AI model for symptom classification | Dataset, explainability, on-device constraints |
-| O-05 | Dataset | Availability, licensing, synthetic-data plan |
-| O-06 | GIS / mapping technology | Geographic-analysis needs |
-| O-07 | Synchronization technology and conflict-resolution strategy | Data model, offline behaviour |
-| O-08 | Graph database and algorithm (only if D-005 evaluation is positive) | Value evaluation |
-| O-09 | Outbreak-detection algorithm | Data characteristics, explainability |
-| O-10 | Final UI design | User needs, demonstration plan |
-| O-11 | Deployment architecture | O-01 through O-03 |
+| ID | Open decision | Status |
+|----|---------------|--------|
+| O-02 | Local mobile database (`Hive` vs `sqflite`) | Open (central PostgreSQL chosen) |
+| O-07 | Sync conflict-resolution rule for concurrent edits | Open (`visit_id` last-write-wins for analytics implemented) |
+| O-10 | Final mobile and dashboard UI polish | Open |
 
 ---
 

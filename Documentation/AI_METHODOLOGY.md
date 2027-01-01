@@ -118,9 +118,7 @@ The reviewed papers (see `LITERATURE_REVIEW.md`) lean in consistent directions w
 
 ## 8. Decision status and selection criteria
 
-**Not finalized.** No classifier and no detection algorithm is selected in this document. O-04 (AI model) and O-09 (outbreak-detection algorithm) remain open in `DECISIONS.md`.
-
-When the choice is made, it will be judged against these criteria, in roughly this priority for the MVP: explainability (NFR-07), offline/on-device footprint for the patient-level model (FR-AI-05, NFR-01), adequate accuracy on the synthetic dataset, and implementation effort within the timeline (D-011). The leaning in §7 is evidence-based but provisional; the final selection will be confirmed empirically and recorded as new decision entries, with the evaluation method defined in `TESTING_STRATEGY.md` and the data in `DATASET_STRATEGY.md`.
+**Resolved (`2027-01-01`, `D-013` & `D-015`):** Following the Review 2 reconciliation, empirical evaluation on the WHO-IMCI Tanzania clinical cohort (`10.5281/zenodo.166713`) closed `O-04` in favor of **`RandomForest_20_d8_balanced`** exported via `m2cgen -> Dart` (`348.11 KB`), and closed `O-09` in favor of a deterministic **moving-baseline + relative-multiplier + Haversine spatial-syndrome clustering** pipeline (`ai/community_analysis/`). The candidate comparison tables above are retained as the design rationale; measured evaluation figures are recorded in `TESTING_STRATEGY.md` and `ai/reports/`.
 
 ---
 

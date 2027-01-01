@@ -46,22 +46,30 @@ Non-functional qualities are checked with targeted tests rather than assumed. Of
 ## 5. AI model evaluation
 
 ### 5.1 Patient-level classifier
-Evaluated as multi-class classification on a labelled train/test split of the synthetic dataset (optionally sanity-checked on a verification-gated public dataset per `DATASET_STRATEGY.md`). Reported metrics: accuracy, per-class precision/recall/F1, and a confusion matrix. Because `AI_METHODOLOGY.md` leaves the model open (O-04), several candidates (e.g. Decision Tree, Naive Bayes, Random Forest, SVM, KNN) are compared under the **same** split so the choice is evidence-based. Explainability is assessed qualitatively: does each prediction expose the symptoms that drove it (NFR-07)?
+Evaluated as multi-class classification on a deduplicated, group-disjoint held-out test split (`n=129` real outpatient encounters from the WHO-IMCI Tanzania Fever Cohort `10.5281/zenodo.166713`, plus `test_unknown35.csv` with 35% masked unknown features) alongside 5-fold CV train-vs-val generalization checks (`ai/train.py`, `ai/evaluate.py`).
 
-*Results placeholder — complete only after real runs; do not pre-fill.*
+*Measured results (`2027-01-01`, `gramcare-symptoms-v1.2`, `ai/reports/evaluation.md` & `ai/reports/model_comparison.md`):*
 
-| Candidate model | Accuracy | Precision | Recall | F1 | Notes on explainability |
-|---|---|---|---|---|---|
-| *(to be completed after run)* | | | | | |
+| Candidate model | Held-Out Acc | Held-Out Macro-F1 | Top-3 Acc | CV5 Train-Val F1 Gap | Notes on explainability & mobile deployment |
+|---|---:|---:|---:|---:|---|
+| **`RandomForest_20_d6_leaf10_balanced` (Selected)** | **0.8217** | **0.7376** | **0.9690** | **0.0552** | Leave-one-symptom-out attribution on deployed model; `117.53 KB` zero-dependency Dart bundle (`<0.2 ms` warm VM latency); `0.6220` macro-F1 at 35% unknown. |
+| `DecisionTree_d5_leaf12_balanced` | 0.7597 | 0.6495 | 0.9147 | 0.0582 | Compact Dart footprint (`3.99 KB`), drops to `0.4796` macro-F1 at 35% unknown. |
+| `BernoulliNB_baseline` | 0.8372 | 0.7574 | 0.9690 | 0.1013 | Not supported by `m2cgen` Dart export; collapses to `0.3192` macro-F1 at 35% unknown. |
+
+*Pending mobile integration check:* On-device timing and airplane-mode UI walkthrough on a physical Android phone remain pending Flutter app integration.
 
 ### 5.2 Community-level outbreak detection
-The demo scenario is the test oracle: the method **should** flag Village C's rise (and the C–D similarity cluster) while leaving Villages A and B unflagged. Evaluation varies the sensitivity/threshold to observe true flags versus false alarms, and records at what point in the 5 → 7 → 15 trend the flag first fires. As O-09 is open, candidate methods (threshold, moving average, statistical anomaly, lightweight clustering) are compared on the same synthetic data. Detection quality is described in terms of correct flags and false alarms on the labelled demo pattern rather than borrowed epidemiological accuracy claims.
+Evaluated against the canonical `DEMO / SIMULATED DATA` oracle (`ai/community_analysis/test_scenarios.json`, `data/demo/`) and cross-checked on real early-wave Italian Civil Protection regional data (`ai/sanity_benchmarks.py`).
 
-*Results placeholder — complete only after real runs; do not pre-fill.*
+*Measured results (`2027-01-01`, `ai/community_analysis/expected_alerts.json` & `ai/reports/external_benchmarks.md`):*
 
-| Detection method | Flags C? | Flags A/B (false alarm)? | Week first flagged | Notes |
+| Detection scenario / dataset | Flags hotspot? | Flags normal areas (false alarm)? | Trend observed | Notes |
 |---|---|---|---|---|
-| *(to be completed after run)* | | | | |
+| **Canonical Demo (`DEMO / SIMULATED DATA`)** | **Yes (`village_c`, with `village_d` cluster)** | **No (`village_a`, `village_b` quiet)** | `5 → 7 → 15` (Week 1–3) | `village_c` flagged (`10` active / `18` total, baseline `4.0`); `C + D` clustered (`12` respiratory cases). |
+| Normal background & gradual rising trend (`1 → 3 → 5`) | No (`0` alerts) | No | `1 → 3 → 5` | Below `min_alert_cases=6`; avoids premature false alarms. |
+| Mixed unrelated symptoms (`12` cases across 4 syndromes) | No (`0` alerts) | No | `12` mixed | Correctly avoids lumping unrelated syndromes into one alert. |
+| Sync & hygiene edge cases (`dup`, `deleted`, `late`, `null` coords) | Yes (`village_no_coords`, `6` active) | No | Deterministic | Order-invariant under reversed sync order; zero double-counting. |
+| **Italian DPC COVID-19 (`2020-02-24` → `2020-03-22`, 1:250)** | **Yes (6 surge regions incl. Lombardia)** | **No (6 quiet regions unflagged)** | `4 → 18 → 57 → 125` | External Paper-3 sanity check on real spatio-temporal onset curve. |
 
 ## 6. Acceptance criteria for the demo
 
