@@ -24,7 +24,9 @@ void main() {
     },
   });
   _assert(pneu['status'] == 'ok', 'Expected status=ok for pneumonia profile');
-  _assert(pneu['model_version'] == 'gramcare-symptoms-v1.2', 'Expected model_version');
+  _assert(pneu['model_version'] == 'gramcare-symptoms-v2.0', 'Expected model_version');
+  _assert(pneu['assessment_mode'] == 'symptom_only', 'Expected symptom_only mode');
+  _assert(pneu['danger_sign_alert'] == true, 'Expected danger_sign_alert for chest_indrawing');
   _assert(
     (pneu['possible_conditions'] as List).first['condition_id'] == 'pneumonia_lrti',
     'Expected pneumonia_lrti ranked #1',
@@ -38,12 +40,13 @@ void main() {
     'Expected non-diagnostic notice',
   );
 
-  // 1b. Malaria clinical profile with v1.1 physical exam & travel indicators
+  // 1b. Hybrid CHW Malaria RDT + physical exam indicators
   final malaria = analyzeSymptoms({
     'schema_version': '1.0',
     'symptoms': {
       'fever': 1,
       'high_fever_38_5c': 1,
+      'malaria_rdt_positive': 1,
       'spleen_enlarged': 1,
       'liver_enlarged': 1,
       'recent_travel': 1,
@@ -55,8 +58,12 @@ void main() {
     },
   });
   _assert(
+    malaria['assessment_mode'] == 'hybrid_with_poc_tests',
+    'Expected hybrid_with_poc_tests mode when RDT entered',
+  );
+  _assert(
     (malaria['possible_conditions'] as List).first['condition_id'] == 'malaria',
-    'Expected malaria ranked #1 with splenomegaly + travel + pallor',
+    'Expected malaria ranked #1 with RDT + splenomegaly + travel + pallor',
   );
 
   // 2. Abstention on insufficient symptoms

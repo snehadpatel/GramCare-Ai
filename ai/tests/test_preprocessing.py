@@ -25,10 +25,10 @@ from preprocessing import (  # noqa: E402
 def test_contracts_structure() -> None:
     features_contract, conditions_contract = load_contracts()
     assert features_contract["schema_version"] == "1.0"
-    assert len(features_contract["features"]) == 45
+    assert len(features_contract["features"]) == 55
     assert len(conditions_contract["conditions"]) == 5
     indices = [f["index"] for f in features_contract["features"]]
-    assert indices == list(range(45))
+    assert indices == list(range(55))
 
 
 def test_unknown_not_treated_as_absent() -> None:
@@ -45,12 +45,12 @@ def test_unknown_not_treated_as_absent() -> None:
     assert meta["present_count"] == 1
     assert meta["absent_count"] == 1
     assert meta["assessed_count"] == 2
-    assert meta["unknown_count"] == 43
+    assert meta["unknown_count"] == 53
 
 
 def test_list_and_boolean_input_encoding() -> None:
     features_contract, _ = load_contracts()
-    vec = [None] * 45
+    vec = [None] * 55
     vec[0] = True
     vec[9] = False
     vec[16] = 1

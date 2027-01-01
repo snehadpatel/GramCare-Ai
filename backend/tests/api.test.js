@@ -43,12 +43,12 @@ test("GET /api/health and /api/contracts expose active model metadata", async ()
     const health = await healthRes.json();
     assert.equal(health.status, "ok");
     assert.equal(health.storage_mode, "sqlite");
-    assert.equal(health.model_version, "gramcare-symptoms-v1.2");
+    assert.equal(health.model_version, "gramcare-symptoms-v2.0");
 
     const contractsRes = await fetch(`${ctx.baseUrl}/api/contracts`);
     assert.equal(contractsRes.status, 200);
     const contracts = await contractsRes.json();
-    assert.equal(contracts.features.feature_count, 45);
+    assert.equal(contracts.features.feature_count, 55);
     assert.equal(contracts.conditions.class_count, 5);
   } finally {
     await ctx.close();

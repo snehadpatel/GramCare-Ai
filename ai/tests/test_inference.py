@@ -50,9 +50,69 @@ def test_abstention_on_insufficient_or_asymptomatic_inputs(bundle) -> None:
     assert res_two["status"] == "insufficient_information"
     assert res_two["possible_conditions"] == []
 
-    res_zero = analyze_symptoms({"schema_version": "1.0", "symptoms": [0] * 45}, model, feat_c, cond_c, manifest)
+    res_zero = analyze_symptoms({"schema_version": "1.0", "symptoms": [0] * 55}, model, feat_c, cond_c, manifest)
     assert res_zero["status"] == "insufficient_information"
     assert res_zero["possible_conditions"] == []
+
+
+def test_hybrid_poc_and_safety_alerts(bundle) -> None:
+    model, feat_c, cond_c, manifest = bundle
+
+    # 1. Symptom-only fever without RDT must emit Malaria RDT recommendation
+    symp_only = analyze_symptoms(
+        {
+            "schema_version": "1.0",
+            "symptoms": {"fever": 1, "high_fever_38_5c": 1, "cough": 0, "runny_nose": 0},
+        },
+        model,
+        feat_c,
+        cond_c,
+        manifest,
+    )
+    assert symp_only["assessment_mode"] == "symptom_only"
+    assert any("Malaria Rapid Diagnostic Test" in c for c in symp_only["recommended_field_checks"])
+
+    # 2. Optional CHW Malaria RDT positive pushes malaria clearly #1 in hybrid mode
+    hybrid_malaria = analyze_symptoms(
+        {
+            "schema_version": "1.0",
+            "symptoms": {
+                "fever": 1,
+                "high_fever_38_5c": 1,
+                "malaria_rdt_positive": 1,
+                "cough": 0,
+                "runny_nose": 0,
+            },
+        },
+        model,
+        feat_c,
+        cond_c,
+        manifest,
+    )
+    assert hybrid_malaria["assessment_mode"] == "hybrid_with_poc_tests"
+    assert hybrid_malaria["possible_conditions"][0]["condition_id"] == "malaria"
+
+    # 3. WHO-IMCI danger signs trigger immediate referral alert
+    severe = analyze_symptoms(
+        {
+            "schema_version": "1.0",
+            "symptoms": {
+                "fever": 1,
+                "cough": 1,
+                "fast_breathing_who_imci": 1,
+                "chest_indrawing": 1,
+                "convulsions": 1,
+            },
+        },
+        model,
+        feat_c,
+        cond_c,
+        manifest,
+    )
+    assert severe["danger_sign_alert"] is True
+    assert "convulsions" in severe["danger_signs_detected"]
+    assert "chest_indrawing" in severe["danger_signs_detected"]
+    assert any("URGENT" in c for c in severe["recommended_field_checks"])
 
 
 def test_uncertain_status_on_low_information_input(bundle) -> None:

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "feature_count": 45,
+  "feature_count": 55,
   "value_encoding": {
     "0": "absent",
     "1": "present",
@@ -11,7 +11,7 @@
     "unknown": 0.5,
     "present": 1.0
   },
-  "unknown_policy": "Unknown/null symptoms are mapped explicitly to 0.5 (never silently treated as 0/absent) and evaluated against tri-state tree splits trained with missingness masking; encounters with fewer than min_assessed_symptoms or zero present symptoms return status='insufficient_information'.",
+  "unknown_policy": "Unknown/null symptoms and unperformed rapid tests map explicitly to 0.5 (never silently treated as 0/absent) and are evaluated against tri-state tree splits trained across both CHW hybrid POC mode and symptom-only masked mode; encounters with fewer than min_assessed_symptoms or zero present findings return status='insufficient_information'.",
   "abstention_policy": {
     "min_assessed_symptoms": 3,
     "min_present_symptoms": 1,
@@ -19,7 +19,23 @@
     "low_score_ceiling": 0.45,
     "min_margin_when_low_score": 0.05
   },
-  "patient_attributes_policy": "Includes only non-identifying basic patient attributes present in Flutter patient records (is_male, age_infant_under_1yr, age_child_1_to_3yr) that empirically improved 5-fold validated macro-F1 (from 0.5574 to 0.6102 before WHO-IMCI fast breathing, and 0.7296 with WHO-IMCI fast breathing). Patient IDs, clinic sites, and village/ward identifiers are strictly excluded.",
+  "optional_poc_feature_ids": [
+    "chest_auscultation_abnormal",
+    "malaria_rdt_positive",
+    "urine_dipstick_leukocytes",
+    "urine_dipstick_nitrites"
+  ],
+  "danger_sign_feature_ids": [
+    "convulsions",
+    "difficulty_drinking",
+    "chest_indrawing",
+    "grunting",
+    "nasal_flaring",
+    "very_fast_breathing",
+    "very_high_fever_39_5c",
+    "jaundice"
+  ],
+  "patient_attributes_policy": "Includes non-identifying basic demographics (is_male, age bands), WHO-IMCI clinical signs, and optional CHW/PHC point-of-care rapid tests (Malaria RDT, urine dipstick leukocytes/nitrites, optional stethoscope chest auscultation) that default safely to 0.5 when unavailable. Patient IDs, clinic sites, and village identifiers are strictly excluded.",
   "features": [
     {"index": 0, "feature_id": "fever", "source_column": "fever", "display_label": "Fever", "category": "systemic", "synonyms": ["high temperature", "pyrexia", "feeling hot"]},
     {"index": 1, "feature_id": "fever_gt_3_days", "source_column": "fevermore3d", "display_label": "Fever > 3 Days", "category": "systemic", "synonyms": ["prolonged fever", "persistent fever"]},
@@ -65,6 +81,16 @@
     {"index": 41, "feature_id": "age_child_1_to_3yr", "source_column": "age_child_1_to_3yr", "display_label": "Age: Young Child (1–3 Years)", "category": "demographics", "synonyms": ["toddler 12-35 months"]},
     {"index": 42, "feature_id": "spleen_enlarged", "source_column": "spleenbig", "display_label": "Enlarged Spleen (Splenomegaly)", "category": "physical_exam", "synonyms": ["palpable spleen", "splenomegaly"]},
     {"index": 43, "feature_id": "liver_enlarged", "source_column": "liverbig", "display_label": "Enlarged Liver (Hepatomegaly)", "category": "physical_exam", "synonyms": ["palpable liver", "hepatomegaly"]},
-    {"index": 44, "feature_id": "recent_travel", "source_column": "travel", "display_label": "Recent Travel History", "category": "history", "synonyms": ["travelled recently", "endemic area travel"]}
+    {"index": 44, "feature_id": "recent_travel", "source_column": "travel", "display_label": "Recent Travel History", "category": "history", "synonyms": ["travelled recently", "endemic area travel"]},
+    {"index": 45, "feature_id": "age_child_3_to_5yr", "source_column": "age_child_3_to_5yr", "display_label": "Age: Preschool Child (3–5 Years)", "category": "demographics", "synonyms": ["child 36-59 months"]},
+    {"index": 46, "feature_id": "age_5plus_yr", "source_column": "age_5plus_yr", "display_label": "Age: Older Child (>= 5 Years)", "category": "demographics", "synonyms": ["child >= 60 months"]},
+    {"index": 47, "feature_id": "fever_gt_5_days", "source_column": "fever_gt_5_days", "display_label": "Prolonged Fever (> 5 Days)", "category": "systemic", "synonyms": ["fever > 5 days"]},
+    {"index": 48, "feature_id": "very_fast_breathing", "source_column": "veryfastbreath", "display_label": "Very Fast Breathing (Severe Tachypnea)", "category": "danger_sign", "synonyms": ["severe tachypnea"]},
+    {"index": 49, "feature_id": "neck_lymph_nodes", "source_column": "lymphneck", "display_label": "Swollen Neck Lymph Nodes", "category": "physical_exam", "synonyms": ["cervical lymphadenopathy"]},
+    {"index": 50, "feature_id": "vomiting_gt_1_day", "source_column": "vomiting_gt_1_day", "display_label": "Persistent Vomiting (> 1 Day)", "category": "gastrointestinal", "synonyms": ["vomiting > 1 day"]},
+    {"index": 51, "feature_id": "chest_auscultation_abnormal", "source_column": "chestausc01", "display_label": "Abnormal Chest Auscultation (Crackles/Rhonchi)", "category": "point_of_care_exam", "synonyms": ["abnormal lung sounds", "stethoscope crackles"]},
+    {"index": 52, "feature_id": "malaria_rdt_positive", "source_column": "malaria_rdt_positive", "display_label": "Malaria Rapid Diagnostic Test (RDT Positive)", "category": "point_of_care_test", "synonyms": ["malaria RDT positive", "mRDT"]},
+    {"index": 53, "feature_id": "urine_dipstick_leukocytes", "source_column": "urine_dipstick_leukocytes", "display_label": "Urine Dipstick: Leukocyte Esterase Positive", "category": "point_of_care_test", "synonyms": ["urine leukocytes positive", "dipstick LE"]},
+    {"index": 54, "feature_id": "urine_dipstick_nitrites", "source_column": "urine_dipstick_nitrites", "display_label": "Urine Dipstick: Nitrites Positive", "category": "point_of_care_test", "synonyms": ["urine nitrites positive"]}
   ]
 }

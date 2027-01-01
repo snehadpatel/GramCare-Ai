@@ -74,6 +74,10 @@ def test_python_dart_golden_parity_and_latency() -> None:
         assert dart_out["notice"] == py_out["notice"]
         assert dart_out["assessed_symptom_count"] == py_out["assessed_symptom_count"]
         assert dart_out["present_symptom_count"] == py_out["present_symptom_count"]
+        assert dart_out["assessment_mode"] == py_out["assessment_mode"]
+        assert dart_out["danger_sign_alert"] == py_out["danger_sign_alert"]
+        assert dart_out["danger_signs_detected"] == py_out["danger_signs_detected"]
+        assert dart_out["recommended_field_checks"] == py_out["recommended_field_checks"]
         assert dart_out["contributing_symptoms"] == py_out["contributing_symptoms"]
 
         py_conds = py_out["possible_conditions"]
