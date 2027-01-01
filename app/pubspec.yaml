@@ -1,0 +1,7 @@
+name: gramcare_field_ai
+description: Offline on-device symptom classification module for the GramCare Flutter mobile app.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
