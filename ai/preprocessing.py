@@ -141,13 +141,23 @@ def build_unknown_augmented_dataset(
     X_clean: np.ndarray,
     y_clean: np.ndarray,
     seed: int = RANDOM_SEED,
-    mask_rates: tuple[float, ...] = (0.15, 0.30, 0.45),
-    clean_copies: int = 3,
+    mask_rates: tuple[float, ...] = (0.20, 0.35),
+    clean_copies: int = 2,
+    poc_indices: tuple[int, ...] = (51, 52, 53, 54),
+    symptom_only_copies: int = 2,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Augment training data with explicit 0.5 (unknown/not-assessed) masking."""
+    """Augment training data across full-hybrid, symptom-only (POC=0.5), and 0.5-masked views."""
     rng = np.random.RandomState(seed)
     X_parts = [X_clean.copy() for _ in range(clean_copies)]
     y_parts = [y_clean.copy() for _ in range(clean_copies)]
+
+    valid_poc = [idx for idx in poc_indices if 0 <= idx < X_clean.shape[1]]
+    if valid_poc and symptom_only_copies > 0:
+        for _ in range(symptom_only_copies):
+            X_symp = X_clean.copy()
+            X_symp[:, valid_poc] = UNKNOWN_VALUE
+            X_parts.append(X_symp)
+            y_parts.append(y_clean.copy())
 
     for rate in mask_rates:
         X_masked = X_clean.copy()
@@ -251,6 +261,39 @@ def prepare_datasets(
         UNKNOWN_VALUE,
         np.where((scoped["age"] >= 12.0) & (scoped["age"] < 36.0), PRESENT_VALUE, ABSENT_VALUE),
     )
+    scoped["age_child_3_to_5yr"] = np.where(
+        scoped["age"].isna(),
+        UNKNOWN_VALUE,
+        np.where((scoped["age"] >= 36.0) & (scoped["age"] < 60.0), PRESENT_VALUE, ABSENT_VALUE),
+    )
+    scoped["age_5plus_yr"] = np.where(
+        scoped["age"].isna(),
+        UNKNOWN_VALUE,
+        np.where(scoped["age"] >= 60.0, PRESENT_VALUE, ABSENT_VALUE),
+    )
+    scoped["fever_gt_5_days"] = np.where(
+        scoped["feverd"].isna(),
+        UNKNOWN_VALUE,
+        np.where(scoped["feverd"] > 5.0, PRESENT_VALUE, ABSENT_VALUE),
+    )
+    scoped["vomiting_gt_1_day"] = np.where(
+        scoped["vomitingd"].isna(),
+        np.where(scoped["vomiting"] == 0, ABSENT_VALUE, UNKNOWN_VALUE),
+        np.where(scoped["vomitingd"] > 1.0, PRESENT_VALUE, ABSENT_VALUE),
+    )
+
+    rdt_s = df_cat.loc[scoped.index, "rdtmalaria"].astype(str).str.upper()
+    ul_s = df_cat.loc[scoped.index, "urineleuco"].astype(str).str.upper()
+    un_s = df_cat.loc[scoped.index, "urinenitri"].astype(str).str.upper()
+    scoped["malaria_rdt_positive"] = np.where(
+        rdt_s == "P", PRESENT_VALUE, np.where(rdt_s == "N", ABSENT_VALUE, UNKNOWN_VALUE)
+    )
+    scoped["urine_dipstick_leukocytes"] = np.where(
+        ul_s == "P", PRESENT_VALUE, np.where(ul_s == "N", ABSENT_VALUE, UNKNOWN_VALUE)
+    )
+    scoped["urine_dipstick_nitrites"] = np.where(
+        un_s == "P", PRESENT_VALUE, np.where(un_s == "N", ABSENT_VALUE, UNKNOWN_VALUE)
+    )
 
     for col in source_cols:
         if col not in scoped.columns:
@@ -316,6 +359,14 @@ def prepare_datasets(
     for j, fid in enumerate(feature_ids):
         test_unk_df[fid] = X_test_unk35[:, j]
     test_unk_df.to_csv(output_dir / "test_unknown35.csv", index=False)
+
+    # Strict symptom-only held-out evaluation matrix (masking optional CHW/PHC point-of-care tests to 0.5)
+    poc_ids = features_contract.get("optional_poc_feature_ids", [])
+    test_symp_df = test_df.copy()
+    for fid in poc_ids:
+        if fid in test_symp_df.columns:
+            test_symp_df[fid] = UNKNOWN_VALUE
+    test_symp_df.to_csv(output_dir / "test_symptom_only.csv", index=False)
 
     summary = {
         "seed": seed,

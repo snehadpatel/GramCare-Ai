@@ -97,6 +97,91 @@ def _compute_contributing_symptoms(
     ]
 
 
+def _build_safety_assessment(
+    encoded: np.ndarray,
+    features_contract: dict[str, Any],
+    conditions_by_idx: dict[int, dict[str, Any]],
+    probs: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Build deterministic WHO-IMCI danger-sign flags and CHW point-of-care test prompts."""
+    feature_ids = [f["feature_id"] for f in features_contract["features"]]
+    idx_map = {fid: i for i, fid in enumerate(feature_ids)}
+
+    poc_ids = features_contract.get("optional_poc_feature_ids", [])
+    has_poc = any(
+        fid in idx_map and encoded[idx_map[fid]] != UNKNOWN_VALUE
+        for fid in poc_ids
+    )
+    assessment_mode = "hybrid_with_poc_tests" if has_poc else "symptom_only"
+
+    danger_ids = features_contract.get("danger_sign_feature_ids", [])
+    danger_signs_detected = [
+        fid for fid in danger_ids if fid in idx_map and encoded[idx_map[fid]] == 1.0
+    ]
+    danger_sign_alert = len(danger_signs_detected) > 0
+
+    checks: list[str] = []
+    if danger_sign_alert:
+        checks.append(
+            "URGENT: WHO-IMCI danger sign detected — prioritize immediate PHC or hospital referral."
+        )
+
+    def _val(fid: str) -> float:
+        i = idx_map.get(fid)
+        return float(encoded[i]) if i is not None else UNKNOWN_VALUE
+
+    if probs is None:
+        checks.append(
+            "Assess at least 3 clinical symptoms/signs before automated triage scoring."
+        )
+    else:
+        cond_scores = {
+            c["condition_id"]: float(probs[idx]) for idx, c in conditions_by_idx.items()
+        }
+        if _val("malaria_rdt_positive") == UNKNOWN_VALUE and (
+            cond_scores.get("malaria", 0.0) >= 0.18
+            or (_val("fever") == 1.0 and _val("cough") != 1.0 and _val("runny_nose") != 1.0)
+        ):
+            checks.append(
+                "Perform Malaria Rapid Diagnostic Test (RDT) — symptoms alone cannot safely rule out malaria."
+            )
+        if (
+            _val("urine_dipstick_leukocytes") == UNKNOWN_VALUE
+            and _val("urine_dipstick_nitrites") == UNKNOWN_VALUE
+            and (
+                cond_scores.get("urinary_tract_infection", 0.0) >= 0.18
+                or _val("painful_urination") == 1.0
+                or _val("frequent_urination") == 1.0
+                or _val("back_pain") == 1.0
+            )
+        ):
+            checks.append(
+                "Perform Urine Dipstick (leukocyte esterase / nitrites) or refer for urinalysis."
+            )
+        if _val("cough") == 1.0 and (
+            _val("fast_breathing_who_imci") == UNKNOWN_VALUE
+            or cond_scores.get("pneumonia_lrti", 0.0) >= 0.20
+        ):
+            checks.append(
+                "Count 60-second respiratory rate per WHO-IMCI age threshold and inspect for chest indrawing."
+            )
+        if (
+            _val("diarrhea") == 1.0
+            or _val("vomiting") == 1.0
+            or _val("dehydration_signs") == 1.0
+        ):
+            checks.append(
+                "Assess hydration status (skin pinch, sunken eyes, fluid intake) and initiate ORS if appropriate."
+            )
+
+    return {
+        "assessment_mode": assessment_mode,
+        "danger_sign_alert": danger_sign_alert,
+        "danger_signs_detected": danger_signs_detected,
+        "recommended_field_checks": checks,
+    }
+
+
 def analyze_symptoms(
     payload: dict[str, Any],
     model: Any | None = None,
@@ -116,12 +201,14 @@ def analyze_symptoms(
     policy = features_contract["abstention_policy"]
     model_version = manifest.get("model_version", "gramcare-symptoms-v1")
     schema_version = features_contract["schema_version"]
+    conditions_by_idx = {c["class_index"]: c for c in conditions_contract["conditions"]}
 
     # Check information sufficiency before scoring
     if (
         meta["assessed_count"] < policy["min_assessed_symptoms"]
         or meta["present_count"] < policy["min_present_symptoms"]
     ):
+        safety = _build_safety_assessment(encoded, features_contract, conditions_by_idx, probs=None)
         return {
             "schema_version": schema_version,
             "model_version": model_version,
@@ -132,11 +219,14 @@ def analyze_symptoms(
             "score_type": "uncalibrated_model_score",
             "assessed_symptom_count": meta["assessed_count"],
             "present_symptom_count": meta["present_count"],
+            "assessment_mode": safety["assessment_mode"],
+            "danger_sign_alert": safety["danger_sign_alert"],
+            "danger_signs_detected": safety["danger_signs_detected"],
+            "recommended_field_checks": safety["recommended_field_checks"],
             "notice": NOTICE_ABSTAIN,
         }
 
     probs = model.predict_proba(encoded.reshape(1, -1))[0]
-    conditions_by_idx = {c["class_index"]: c for c in conditions_contract["conditions"]}
 
     ranked = sorted(
         [(idx, float(score)) for idx, score in enumerate(probs)],
@@ -176,6 +266,7 @@ def analyze_symptoms(
         top_prob=top_score,
         features_meta=features_contract["features"],
     )
+    safety = _build_safety_assessment(encoded, features_contract, conditions_by_idx, probs=probs)
 
     return {
         "schema_version": schema_version,
@@ -187,5 +278,9 @@ def analyze_symptoms(
         "score_type": "uncalibrated_model_score",
         "assessed_symptom_count": meta["assessed_count"],
         "present_symptom_count": meta["present_count"],
+        "assessment_mode": safety["assessment_mode"],
+        "danger_sign_alert": safety["danger_sign_alert"],
+        "danger_signs_detected": safety["danger_signs_detected"],
+        "recommended_field_checks": safety["recommended_field_checks"],
         "notice": NOTICE_ABSTAIN if is_uncertain else NOTICE_OK,
     }

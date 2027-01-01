@@ -54,6 +54,32 @@ def run_audit(
     scoped["age_child_1_to_3yr"] = np.where(
         scoped["age"].isna(), np.nan, ((scoped["age"] >= 12.0) & (scoped["age"] < 36.0)).astype(float)
     )
+    scoped["age_child_3_to_5yr"] = np.where(
+        scoped["age"].isna(), np.nan, ((scoped["age"] >= 36.0) & (scoped["age"] < 60.0)).astype(float)
+    )
+    scoped["age_5plus_yr"] = np.where(
+        scoped["age"].isna(), np.nan, (scoped["age"] >= 60.0).astype(float)
+    )
+    scoped["fever_gt_5_days"] = np.where(
+        scoped["feverd"].isna(), np.nan, (scoped["feverd"] > 5.0).astype(float)
+    )
+    scoped["vomiting_gt_1_day"] = np.where(
+        scoped["vomitingd"].isna(),
+        np.where(scoped["vomiting"] == 0, 0.0, np.nan),
+        (scoped["vomitingd"] > 1.0).astype(float),
+    )
+    rdt_s = df_cat.loc[scoped.index, "rdtmalaria"].astype(str).str.upper()
+    ul_s = df_cat.loc[scoped.index, "urineleuco"].astype(str).str.upper()
+    un_s = df_cat.loc[scoped.index, "urinenitri"].astype(str).str.upper()
+    scoped["malaria_rdt_positive"] = np.where(
+        rdt_s == "P", 1.0, np.where(rdt_s == "N", 0.0, np.nan)
+    )
+    scoped["urine_dipstick_leukocytes"] = np.where(
+        ul_s == "P", 1.0, np.where(ul_s == "N", 0.0, np.nan)
+    )
+    scoped["urine_dipstick_nitrites"] = np.where(
+        un_s == "P", 1.0, np.where(un_s == "N", 0.0, np.nan)
+    )
 
     feature_stats = []
     for fid, scol in zip(feature_ids, source_cols):

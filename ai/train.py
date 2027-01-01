@@ -13,7 +13,7 @@ import joblib
 import m2cgen as m2c
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, top_k_accuracy_score
 from sklearn.model_selection import StratifiedKFold
@@ -24,6 +24,7 @@ from preprocessing import (
     CONTRACTS_DIR,
     DEFAULT_PREPARED_DIR,
     RANDOM_SEED,
+    UNKNOWN_VALUE,
     build_unknown_augmented_dataset,
     load_contracts,
     make_unknown_test_set,
@@ -34,7 +35,7 @@ MODELS_DIR = AI_DIR / "models"
 
 
 def _candidate_specs(seed: int) -> list[dict[str, Any]]:
-    """Return ordered list of regularized candidate classifiers to benchmark."""
+    """Return ordered list of regularized dual-mode candidate classifiers to benchmark."""
     return [
         {
             "name": "BernoulliNB_baseline",
@@ -45,24 +46,14 @@ def _candidate_specs(seed: int) -> list[dict[str, Any]]:
             "notes": "Simple probabilistic baseline; m2cgen does not support BernoulliNB export to Dart.",
         },
         {
-            "name": "LogisticRegression_C02_balanced",
+            "name": "LogisticRegression_C05_balanced",
             "family": "Linear",
             "train_on_augmented": True,
             "supports_m2cgen": True,
             "factory": lambda: LogisticRegression(
-                C=0.2, max_iter=500, class_weight="balanced", random_state=seed
+                C=0.5, max_iter=600, class_weight="balanced", random_state=seed
             ),
-            "notes": "L2-regularized linear baseline with low train-val gap.",
-        },
-        {
-            "name": "DecisionTree_d5_leaf12_balanced",
-            "family": "DecisionTree",
-            "train_on_augmented": True,
-            "supports_m2cgen": True,
-            "factory": lambda: DecisionTreeClassifier(
-                max_depth=5, min_samples_leaf=12, class_weight="balanced", random_state=seed
-            ),
-            "notes": "Regularized compact single tree.",
+            "notes": "L2-regularized linear baseline for 55-feature dual-mode classification.",
         },
         {
             "name": "DecisionTree_d6_leaf10_balanced",
@@ -72,52 +63,67 @@ def _candidate_specs(seed: int) -> list[dict[str, Any]]:
             "factory": lambda: DecisionTreeClassifier(
                 max_depth=6, min_samples_leaf=10, class_weight="balanced", random_state=seed
             ),
-            "notes": "Regularized depth-6 single tree baseline.",
+            "notes": "Regularized compact single-tree baseline.",
         },
         {
-            "name": "RandomForest_20_d5_leaf12_balanced",
+            "name": "ExtraTrees_60_d8_leaf10_balanced",
+            "family": "ExtraTrees",
+            "train_on_augmented": True,
+            "supports_m2cgen": True,
+            "factory": lambda: ExtraTreesClassifier(
+                n_estimators=60, max_depth=8, min_samples_leaf=10, class_weight="balanced", random_state=seed
+            ),
+            "notes": "Regularized randomized trees ensemble across dual-mode features.",
+        },
+        {
+            "name": "RandomForest_40_d7_leaf10_balanced",
             "family": "RandomForest",
             "train_on_augmented": True,
             "supports_m2cgen": True,
             "factory": lambda: RandomForestClassifier(
-                n_estimators=20, max_depth=5, min_samples_leaf=12, class_weight="balanced", random_state=seed
+                n_estimators=40, max_depth=7, min_samples_leaf=10, class_weight="balanced", random_state=seed
             ),
-            "notes": "Heavily regularized depth-5 ensemble.",
+            "notes": "Compact regularized 40-tree ensemble balancing CHW rapid-test and symptom-only accuracy.",
         },
         {
-            "name": "RandomForest_20_d6_leaf10_balanced",
+            "name": "RandomForest_60_d7_leaf10_balanced",
             "family": "RandomForest",
             "train_on_augmented": True,
             "supports_m2cgen": True,
             "factory": lambda: RandomForestClassifier(
-                n_estimators=20, max_depth=6, min_samples_leaf=10, class_weight="balanced", random_state=seed
+                n_estimators=60, max_depth=7, min_samples_leaf=10, class_weight="balanced", random_state=seed
             ),
-            "notes": "Regularized 20-tree ensemble (min_samples_leaf=10 across 6x-augmented rows keeps ~2+ distinct patients per leaf).",
+            "notes": "Regularized 60-tree depth-7 ensemble (leaf=10 across 6x dual-mode views keeps ~2 distinct patients per leaf).",
         },
         {
-            "name": "RandomForest_20_d6_leaf12_balanced",
+            "name": "RandomForest_60_d8_leaf10_balanced",
             "family": "RandomForest",
             "train_on_augmented": True,
             "supports_m2cgen": True,
             "factory": lambda: RandomForestClassifier(
-                n_estimators=20, max_depth=6, min_samples_leaf=12, class_weight="balanced", random_state=seed
+                n_estimators=60, max_depth=8, min_samples_leaf=10, class_weight="balanced", random_state=seed
             ),
-            "notes": "Regularized 20-tree ensemble with leaf=12.",
+            "notes": "Regularized 60-tree depth-8 ensemble.",
         },
         {
-            "name": "RandomForest_25_d6_leaf10_ccp003",
+            "name": "RandomForest_60_d7_leaf12_balanced",
             "family": "RandomForest",
             "train_on_augmented": True,
             "supports_m2cgen": True,
             "factory": lambda: RandomForestClassifier(
-                n_estimators=25,
-                max_depth=6,
-                min_samples_leaf=10,
-                ccp_alpha=0.003,
-                class_weight="balanced",
-                random_state=seed,
+                n_estimators=60, max_depth=7, min_samples_leaf=12, class_weight="balanced", random_state=seed
             ),
-            "notes": "Cost-complexity pruned 25-tree ensemble.",
+            "notes": "Strongly regularized 60-tree ensemble (leaf=12).",
+        },
+        {
+            "name": "RandomForest_80_d8_leaf12_balanced",
+            "family": "RandomForest",
+            "train_on_augmented": True,
+            "supports_m2cgen": True,
+            "factory": lambda: RandomForestClassifier(
+                n_estimators=80, max_depth=8, min_samples_leaf=12, class_weight="balanced", random_state=seed
+            ),
+            "notes": "80-tree depth-8 leaf-12 ensemble with balanced class weights.",
         },
     ]
 
@@ -127,9 +133,11 @@ def train_and_select(
     models_dir: Path = MODELS_DIR,
     seed: int = RANDOM_SEED,
 ) -> dict[str, Any]:
-    """Train all regularized candidates, measure 5-fold CV train/val gap + val split, and select winner."""
+    """Train dual-mode candidates, measure 5-fold CV hybrid & symptom-only metrics + gap, and select winner."""
     features_contract, conditions_contract = load_contracts()
     feature_ids = [f["feature_id"] for f in features_contract["features"]]
+    poc_ids = set(features_contract.get("optional_poc_feature_ids", []))
+    poc_indices = tuple(i for i, fid in enumerate(feature_ids) if fid in poc_ids)
     class_indices = [c["class_index"] for c in conditions_contract["conditions"]]
 
     train_df = pd.read_csv(prepared_dir / "train_clean.csv")
@@ -140,9 +148,14 @@ def train_and_select(
 
     X_val_clean = val_df[feature_ids].to_numpy(dtype=float)
     y_val_clean = val_df["class_index"].to_numpy(dtype=int)
+    X_val_symp = X_val_clean.copy()
+    if poc_indices:
+        X_val_symp[:, list(poc_indices)] = UNKNOWN_VALUE
     X_val_unk35 = make_unknown_test_set(X_val_clean, mask_rate=0.35, seed=seed + 50)
 
-    X_train_aug, y_train_aug = build_unknown_augmented_dataset(X_train_clean, y_train_clean, seed=seed)
+    X_train_aug, y_train_aug = build_unknown_augmented_dataset(
+        X_train_clean, y_train_clean, seed=seed, poc_indices=poc_indices
+    )
 
     # 5-fold CV on combined train+val pool (never touching held-out test!) to measure true generalization gap
     pool_df = pd.concat([train_df, val_df], ignore_index=True)
@@ -166,15 +179,18 @@ def train_and_select(
         pred_train = np.argmax(proba_train, axis=1)
         proba_val = clf.predict_proba(X_val_clean)
         pred_val = np.argmax(proba_val, axis=1)
+        proba_val_symp = clf.predict_proba(X_val_symp)
+        pred_val_symp = np.argmax(proba_val_symp, axis=1)
         proba_unk = clf.predict_proba(X_val_unk35)
         pred_unk = np.argmax(proba_unk, axis=1)
 
-        # 5-fold CV train-vs-val gap
+        # 5-fold CV train-vs-val gap across BOTH full hybrid (POC) and symptom-only mode
         cv_tr_f1s, cv_va_f1s, cv_tr_accs, cv_va_accs = [], [], [], []
+        cv_symp_accs, cv_symp_f1s = [], []
         for f_idx, (ti, vi) in enumerate(skf.split(X_pool, y_pool)):
             if spec["train_on_augmented"]:
                 X_fold_fit, y_fold_fit = build_unknown_augmented_dataset(
-                    X_pool[ti], y_pool[ti], seed=seed + f_idx
+                    X_pool[ti], y_pool[ti], seed=seed + f_idx, poc_indices=poc_indices
                 )
             else:
                 X_fold_fit, y_fold_fit = X_pool[ti], y_pool[ti]
@@ -185,6 +201,13 @@ def train_and_select(
             cv_va_accs.append(accuracy_score(y_pool[vi], pv))
             cv_tr_f1s.append(f1_score(y_pool[ti], pt, average="macro"))
             cv_va_f1s.append(f1_score(y_pool[vi], pv, average="macro"))
+
+            X_vi_symp = X_pool[vi].copy()
+            if poc_indices:
+                X_vi_symp[:, list(poc_indices)] = UNKNOWN_VALUE
+            pv_symp = c_fold.predict(X_vi_symp)
+            cv_symp_accs.append(accuracy_score(y_pool[vi], pv_symp))
+            cv_symp_f1s.append(f1_score(y_pool[vi], pv_symp, average="macro"))
 
         dart_bytes = None
         m2cgen_ok = False
@@ -212,12 +235,16 @@ def train_and_select(
             "val_clean_top3_accuracy": round(
                 float(top_k_accuracy_score(y_val_clean, proba_val, k=3, labels=class_indices)), 4
             ),
+            "val_symp_accuracy": round(float(accuracy_score(y_val_clean, pred_val_symp)), 4),
+            "val_symp_macro_f1": round(float(f1_score(y_val_clean, pred_val_symp, average="macro")), 4),
             "val_unk35_accuracy": round(float(accuracy_score(y_val_clean, pred_unk)), 4),
             "val_unk35_macro_f1": round(float(f1_score(y_val_clean, pred_unk, average="macro")), 4),
             "cv5_train_accuracy": round(float(np.mean(cv_tr_accs)), 4),
             "cv5_val_accuracy": round(float(np.mean(cv_va_accs)), 4),
             "cv5_train_macro_f1": round(cv_tr_f1, 4),
             "cv5_val_macro_f1": round(cv_va_f1, 4),
+            "cv5_symp_accuracy": round(float(np.mean(cv_symp_accs)), 4),
+            "cv5_symp_macro_f1": round(float(np.mean(cv_symp_f1s)), 4),
             "cv5_macro_f1_gap": round(cv_gap_f1, 4),
             "m2cgen_dart_supported": m2cgen_ok,
             "dart_code_kb": round(dart_bytes / 1024.0, 2) if dart_bytes is not None else None,
@@ -227,7 +254,7 @@ def train_and_select(
         results.append(row)
         fitted_models[spec["name"]] = clf
 
-    # Select best deployable candidate maximizing 5-fold CV macro-F1 + unknown-35 F1 while keeping cv5_macro_f1_gap <= 0.08
+    # Select best deployable candidate maximizing dual-mode 5-fold CV macro-F1 + unk35 while keeping cv5_macro_f1_gap <= 0.08
     eligible = [
         r
         for r in results
@@ -242,7 +269,10 @@ def train_and_select(
     selected_row = max(
         eligible,
         key=lambda r: (
-            0.55 * r["cv5_val_macro_f1"] + 0.25 * r["val_clean_macro_f1"] + 0.20 * r["val_unk35_macro_f1"],
+            0.45 * r["cv5_val_macro_f1"]
+            + 0.25 * r["cv5_symp_macro_f1"]
+            + 0.15 * r["val_clean_macro_f1"]
+            + 0.15 * r["val_unk35_macro_f1"],
             -r["cv5_macro_f1_gap"],
         ),
     )
@@ -275,7 +305,7 @@ def train_and_select(
 
     manifest = {
         "schema_version": features_contract["schema_version"],
-        "model_version": "gramcare-symptoms-v1.2",
+        "model_version": "gramcare-symptoms-v2.0",
         "selected_candidate": selected_name,
         "estimator_class": type(selected_model).__name__,
         "estimator_params": selected_model.get_params(),

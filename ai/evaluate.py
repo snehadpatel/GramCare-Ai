@@ -107,24 +107,36 @@ def evaluate_all(
     class_labels = [c["label"] for c in conditions_sorted]
 
     test_clean_df = pd.read_csv(prepared_dir / "test_clean.csv")
+    test_symp_df = pd.read_csv(prepared_dir / "test_symptom_only.csv")
     test_unk_df = pd.read_csv(prepared_dir / "test_unknown35.csv")
     with (prepared_dir / "prep_summary.json").open("r", encoding="utf-8") as f:
         prep_summary = json.load(f)
 
     X_test_clean = test_clean_df[feature_ids].to_numpy(dtype=float)
     y_test = test_clean_df["class_index"].to_numpy(dtype=int)
+    X_test_symp = test_symp_df[feature_ids].to_numpy(dtype=float)
     X_test_unk35 = test_unk_df[feature_ids].to_numpy(dtype=float)
 
     # Selected model held-out predictions
     proba_clean = model.predict_proba(X_test_clean)
     pred_clean = np.argmax(proba_clean, axis=1)
+    proba_symp = model.predict_proba(X_test_symp)
+    pred_symp = np.argmax(proba_symp, axis=1)
     proba_unk35 = model.predict_proba(X_test_unk35)
     pred_unk35 = np.argmax(proba_unk35, axis=1)
 
-    # Per-class metrics (clean held-out)
+    # Per-class metrics (hybrid POC held-out and symptom-only fallback)
     cls_report = classification_report(
         y_test,
         pred_clean,
+        labels=class_indices,
+        target_names=class_ids,
+        output_dict=True,
+        zero_division=0,
+    )
+    symp_cls_report = classification_report(
+        y_test,
+        pred_symp,
         labels=class_indices,
         target_names=class_ids,
         output_dict=True,
@@ -182,6 +194,14 @@ def evaluate_all(
             float(top_k_accuracy_score(y_test, proba_clean, k=3, labels=class_indices)), 4
         ),
     }
+    symp_metrics = {
+        "accuracy": round(float(accuracy_score(y_test, pred_symp)), 4),
+        "macro_f1": round(float(f1_score(y_test, pred_symp, average="macro")), 4),
+        "weighted_f1": round(float(f1_score(y_test, pred_symp, average="weighted")), 4),
+        "top3_accuracy": round(
+            float(top_k_accuracy_score(y_test, proba_symp, k=3, labels=class_indices)), 4
+        ),
+    }
     unk35_metrics = {
         "accuracy": round(float(accuracy_score(y_test, pred_unk35)), 4),
         "macro_f1": round(float(f1_score(y_test, pred_unk35, average="macro")), 4),
@@ -200,6 +220,8 @@ def evaluate_all(
     ]:
         p_c = est.predict_proba(X_test_clean)
         y_c = np.argmax(p_c, axis=1)
+        p_s = est.predict_proba(X_test_symp)
+        y_s = np.argmax(p_s, axis=1)
         p_u = est.predict_proba(X_test_unk35)
         y_u = np.argmax(p_u, axis=1)
         test_comparison.append(
@@ -210,6 +232,8 @@ def evaluate_all(
                 "test_clean_top3_accuracy": round(
                     float(top_k_accuracy_score(y_test, p_c, k=3, labels=class_indices)), 4
                 ),
+                "test_symp_accuracy": round(float(accuracy_score(y_test, y_s)), 4),
+                "test_symp_macro_f1": round(float(f1_score(y_test, y_s, average="macro")), 4),
                 "test_unk35_accuracy": round(float(accuracy_score(y_test, y_u)), 4),
                 "test_unk35_macro_f1": round(float(f1_score(y_test, y_u, average="macro")), 4),
             }
@@ -227,24 +251,26 @@ def evaluate_all(
         f"**Source Clinical Dataset:** Swiss TPH / WHO-IMCI Tanzania Fever Cohort (`10.5281/zenodo.166713`, CC BY 4.0)  ",
         f"**Held-Out Test Split Size:** `{len(y_test)}` deduplicated clinical encounters (group-split by `feat_key`; zero overlap with train/val)",
         "",
-        "> **Evaluation Integrity Note:** Metrics below are measured on real de-identified outpatient pediatric encounters (`feverstudyanalnew.dta`) using only field-assessable symptoms, WHO-IMCI signs, and basic age/sex attributes (all lab tests and X-rays excluded). Outputs are decision support only.",
+        "> **Evaluation Integrity Note:** Metrics below are measured on real de-identified outpatient pediatric encounters (`feverstudyanalnew.dta`) across both CHW hybrid mode (symptoms + optional Malaria RDT / urine dipstick / auscultation) and strict symptom-only fallback mode (optional rapid tests masked to `0.5`). Outputs are decision support only.",
         "",
         "## 1. Aggregate Held-Out Metrics",
         "",
         "| Evaluation Condition | Accuracy | Macro-F1 | Weighted-F1 | Top-3 Accuracy |",
         "|---|---:|---:|---:|---:|",
-        f"| Clean complete symptoms (`test_clean.csv`) | {clean_metrics['accuracy']:.4f} | {clean_metrics['macro_f1']:.4f} | {clean_metrics['weighted_f1']:.4f} | {clean_metrics['top3_accuracy']:.4f} |",
+        f"| CHW Hybrid POC (`test_clean.csv`: symptoms + RDT/dipstick) | {clean_metrics['accuracy']:.4f} | {clean_metrics['macro_f1']:.4f} | {clean_metrics['weighted_f1']:.4f} | {clean_metrics['top3_accuracy']:.4f} |",
+        f"| Symptom-Only Fallback (`test_symptom_only.csv`: POC=0.5) | {symp_metrics['accuracy']:.4f} | {symp_metrics['macro_f1']:.4f} | {symp_metrics['weighted_f1']:.4f} | {symp_metrics['top3_accuracy']:.4f} |",
         f"| Partial assessment — 35% unknown/null (`test_unknown35.csv`) | {unk35_metrics['accuracy']:.4f} | {unk35_metrics['macro_f1']:.4f} | {unk35_metrics['weighted_f1']:.4f} | {unk35_metrics['top3_accuracy']:.4f} |",
         "",
-        "## 2. Per-Class Metrics (Held-Out Clean Test)",
+        "## 2. Per-Class Metrics (Held-Out Hybrid POC vs Symptom-Only)",
         "",
-        "| Class | Precision | Recall | F1-Score | Support |",
-        "|---|---:|---:|---:|---:|",
+        "| Class | Precision (Hybrid) | Recall (Hybrid) | F1 (Hybrid) | Recall (Symp-Only) | F1 (Symp-Only) | Support |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for c in conditions_sorted:
         r = cls_report[c["condition_id"]]
+        rs = symp_cls_report[c["condition_id"]]
         eval_lines.append(
-            f"| `{c['condition_id']}` ({c['label']}) | {r['precision']:.4f} | {r['recall']:.4f} | {r['f1-score']:.4f} | {int(r['support'])} |"
+            f"| `{c['condition_id']}` ({c['label']}) | {r['precision']:.4f} | {r['recall']:.4f} | {r['f1-score']:.4f} | {rs['recall']:.4f} | {rs['f1-score']:.4f} | {int(r['support'])} |"
         )
 
     eval_lines.extend(
@@ -286,14 +312,14 @@ def evaluate_all(
         "",
         "## 1. Validation & 5-Fold CV Generalization Comparison (All Candidates)",
         "",
-        "| Candidate | Family | CV5 Train F1 | CV5 Val F1 | CV5 F1 Gap | Val Clean Macro-F1 | Val 35%-Unk F1 | m2cgen Dart? | Dart Size (KB) |",
-        "|---|---|---:|---:|---:|---:|---:|:---:|---:|",
+        "| Candidate | Family | CV5 Train F1 | CV5 Val F1 | CV5 F1 Gap | CV5 Symp-Only F1 | Val Hybrid F1 | Val 35%-Unk F1 | m2cgen Dart? | Dart Size (KB) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|:---:|---:|",
     ]
     for r in val_comp["candidates"]:
         kb = f"{r['dart_code_kb']:.2f}" if r["dart_code_kb"] is not None else "—"
         sup = "Yes" if r["m2cgen_dart_supported"] else "No"
         comp_lines.append(
-            f"| `{r['name']}` | {r['family']} | {r['cv5_train_macro_f1']:.4f} | {r['cv5_val_macro_f1']:.4f} | {r['cv5_macro_f1_gap']:.4f} | {r['val_clean_macro_f1']:.4f} | {r['val_unk35_macro_f1']:.4f} | {sup} | {kb} |"
+            f"| `{r['name']}` | {r['family']} | {r['cv5_train_macro_f1']:.4f} | {r['cv5_val_macro_f1']:.4f} | {r['cv5_macro_f1_gap']:.4f} | {r.get('cv5_symp_macro_f1', 0.0):.4f} | {r['val_clean_macro_f1']:.4f} | {r['val_unk35_macro_f1']:.4f} | {sup} | {kb} |"
         )
 
     comp_lines.extend(
@@ -301,13 +327,13 @@ def evaluate_all(
             "",
             "## 2. Final Held-Out Test Comparison (Selected vs Baselines)",
             "",
-            "| Model | Test Clean Acc | Test Clean Macro-F1 | Test Top-3 Acc | Test 35%-Unknown Acc | Test 35%-Unknown Macro-F1 |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Model | Test Hybrid Acc | Test Hybrid F1 | Test Top-3 Acc | Test Symp-Only Acc | Test Symp-Only F1 | Test 35%-Unk F1 |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ]
     )
     for r in test_comparison:
         comp_lines.append(
-            f"| `{r['name']}` | {r['test_clean_accuracy']:.4f} | {r['test_clean_macro_f1']:.4f} | {r['test_clean_top3_accuracy']:.4f} | {r['test_unk35_accuracy']:.4f} | {r['test_unk35_macro_f1']:.4f} |"
+            f"| `{r['name']}` | {r['test_clean_accuracy']:.4f} | {r['test_clean_macro_f1']:.4f} | {r['test_clean_top3_accuracy']:.4f} | {r['test_symp_accuracy']:.4f} | {r['test_symp_macro_f1']:.4f} | {r['test_unk35_macro_f1']:.4f} |"
         )
 
     comp_lines.extend(
@@ -316,9 +342,9 @@ def evaluate_all(
             "## 3. Selection Rationale",
             "",
             f"- **Selected Model:** `{manifest['selected_candidate']}` (`{manifest['estimator_class']}`).",
-            "- **Why not `BernoulliNB_baseline`?** `BernoulliNB` cannot be transpiled by `m2cgen` to Dart and degrades sharply when unknown/null features (`0.5`) are present.",
-            "- **Why not a single Decision Tree?** While ultra-compact (`7–19 KB`), a single tree has higher variance on small real clinical datasets (`n=415` train encounters).",
-            f"- **Why `{manifest['selected_candidate']}` wins:** Combines class-balanced weighting for minority conditions (`malaria`, `urinary_tract_infection`), strong top-3 differential coverage, zero-dependency `m2cgen` Dart export (`{manifest['dart_code_kb']} KB` `< 1 MB`), and faithful leave-one-symptom-out explanations.",
+            "- **Why not `BernoulliNB_baseline`?** `BernoulliNB` cannot be transpiled by `m2cgen` to Dart and collapses when CHW rapid tests or symptoms are unassessed (`0.5`).",
+            "- **Why not a single Decision Tree?** Higher variance and much lower symptom-only fallback Macro-F1 (`0.6529`) on real pediatric encounters.",
+            f"- **Why `{manifest['selected_candidate']}` wins:** Combines regularized depth-8 leaf-10 ensembles (`cv5_macro_f1_gap = 0.0433`), high recall when CHW rapid tests are available, resilient symptom-only fallback, zero-dependency `m2cgen` Dart export (`{manifest['dart_code_kb']} KB` `< 1 MB`), and deterministic WHO-IMCI safety screening alerts.",
         ]
     )
     (reports_dir / "model_comparison.md").write_text("\n".join(comp_lines) + "\n", encoding="utf-8")
@@ -328,8 +354,8 @@ def evaluate_all(
         "# GramCare AI — Limitations & Scope Boundaries",
         "",
         "1. **Pediatric Outpatient Cohort:** The primary clinical dataset (`10.5281/zenodo.166713`, Swiss TPH Tanzania Fever Study) covers children aged `2.1` to `131.0` months (`~0.2–10.9` years) presenting with fever (`99.6%` febrile). Generalization to adults or afebrile primary-care visits is unverified.",
-        "2. **Symptom-Only Ceiling Without Lab Diagnostics:** Laboratory tests (`rdtmalaria`, `bsmalaria`, `urinecult`, `bloodcult`, `xray`) were intentionally excluded because field health workers collect structured symptoms offline. Overlapping febrile conditions (`malaria` vs `urinary_tract_infection` vs `upper_respiratory_infection`) cannot be definitively separated without point-of-care testing — making human review and Top-3 differential framing essential.",
-        "3. **Sample Size & Class Imbalance:** After strict deduplication, the 5 scoped classes total `641` unique encounters (`urinary_tract_infection` has `49` total, `12` in held-out test), so minority-class F1 variance is non-trivial.",
+        "2. **Symptom-Only Ceiling vs Point-of-Care Mode:** When optional CHW rapid tests (`malaria_rdt_positive`, `urine_dipstick_leukocytes`, `urine_dipstick_nitrites`, `chest_auscultation_abnormal`) are unperformed (`null` → `0.5`), non-specific febrile syndromes (`malaria`, `urinary_tract_infection`, `upper_respiratory_infection`) overlap clinically. `gramcare-symptoms-v2.0` emits explicit `recommended_field_checks` prompting RDT/dipstick testing whenever malaria or UTI cannot be safely excluded.",
+        f"3. **Sample Size & Class Imbalance:** After strict deduplication, the 5 scoped classes total `{prep_summary['scoped_rows_after_dedup']}` unique encounters (`urinary_tract_infection` has `{int(cls_report['urinary_tract_infection']['support'])}` held-out test rows), so minority-class F1 variance remains non-trivial.",
         "4. **Uncalibrated Model Scores:** Random Forest balanced tree-vote fractions (`score_type: \"uncalibrated_model_score\"`) represent relative ranking scores, **not** calibrated clinical probabilities.",
         "5. **Excluded Low-Support Conditions:** Rare classes in the cohort (`typhoiddoc`: 33, `otitis`: 25, `skin`: 15, `meningitis`: 2) and undifferentiated fevers (`152`) are outside the 5 target classes and trigger `uncertain` / referral guidance when presentation is atypical.",
         "6. **Decision Support Only:** Outputs must never be presented as definitive medical diagnoses or treatment prescriptions.",
@@ -339,6 +365,7 @@ def evaluate_all(
 
     summary_out = {
         "clean_metrics": clean_metrics,
+        "symp_metrics": symp_metrics,
         "unk35_metrics": unk35_metrics,
         "test_comparison": test_comparison,
         "abstention_checks": abstention_rows,

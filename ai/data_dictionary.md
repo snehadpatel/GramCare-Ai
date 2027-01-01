@@ -7,7 +7,7 @@ Authoritative machine-readable contracts live in:
 
 ## 1. Feature Encoding & Unknown Policy
 
-All 45 inputs follow the fixed index order `0..44` defined in `ai/contracts/features.json`:
+All 55 inputs follow the fixed index order `0..54` defined in `ai/contracts/features.json`:
 
 | External Input Value (JSON / Dart) | Meaning | Internal Model Value | Notes |
 |---|---|---|---|
@@ -25,7 +25,7 @@ All 45 inputs follow the fixed index order `0..44` defined in `ai/contracts/feat
 2. `uncertain`: Returned if the top model score is `< 0.38`, OR if top score `< 0.45` and `(top_1 - top_2) < 0.05`.
 3. `ok`: Otherwise returns up to 3 ranked conditions with `score >= 0.05`, `score_type = "uncalibrated_model_score"`, and faithful `contributing_symptoms`.
 
-## 2. Feature Manifest (Index `0..44`)
+## 2. Feature Manifest (Index `0..54`)
 
 | Index | `feature_id` | Source Column / Derivation | Display Label | Category |
 |---|---|---|---|---|
@@ -74,6 +74,16 @@ All 45 inputs follow the fixed index order `0..44` defined in `ai/contracts/feat
 | 42 | `spleen_enlarged` | `spleenbig` | Enlarged Spleen (Splenomegaly) | physical_exam |
 | 43 | `liver_enlarged` | `liverbig` | Enlarged Liver (Hepatomegaly) | physical_exam |
 | 44 | `recent_travel` | `travel` | Recent Travel History | history |
+| 45 | `age_child_3_to_5yr` | `36 <= age < 60 mo` | Age: Preschool Child (3–5 Years) | demographics |
+| 46 | `age_5plus_yr` | `age >= 60 mo` | Age: Older Child (>= 5 Years) | demographics |
+| 47 | `fever_gt_5_days` | `feverd > 5` | Prolonged Fever (> 5 Days) | systemic |
+| 48 | `very_fast_breathing` | `veryfastbreath` | Very Fast Breathing (Severe Tachypnea) | danger_sign |
+| 49 | `neck_lymph_nodes` | `lymphneck` | Swollen Neck Lymph Nodes | physical_exam |
+| 50 | `vomiting_gt_1_day` | `vomitingd > 1` | Persistent Vomiting (> 1 Day) | gastrointestinal |
+| 51 | `chest_auscultation_abnormal` | `chestausc01` | Abnormal Chest Auscultation (Crackles/Rhonchi) | point_of_care_exam |
+| 52 | `malaria_rdt_positive` | `rdtmalaria == 'P'` | Malaria Rapid Diagnostic Test (RDT Positive) | point_of_care_test |
+| 53 | `urine_dipstick_leukocytes` | `urineleuco == 'P'` | Urine Dipstick: Leukocyte Esterase Positive | point_of_care_test |
+| 54 | `urine_dipstick_nitrites` | `urinenitri == 'P'` | Urine Dipstick: Nitrites Positive | point_of_care_test |
 
 ## 3. Target Condition Mapping (Class Index `0..4`)
 

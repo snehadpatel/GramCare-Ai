@@ -36,6 +36,10 @@ def _build_dart_wrapper(
 
     feature_ids_dart = ",\n    ".join(_dart_string(f["feature_id"]) for f in features)
     feature_labels_dart = ",\n    ".join(_dart_string(f["display_label"]) for f in features)
+    poc_ids = features_contract.get("optional_poc_feature_ids", [])
+    danger_ids = features_contract.get("danger_sign_feature_ids", [])
+    poc_ids_dart = ",\n    ".join(_dart_string(fid) for fid in poc_ids)
+    danger_ids_dart = ",\n    ".join(_dart_string(fid) for fid in danger_ids)
     cond_entries_dart = ",\n    ".join(
         "{'condition_id': "
         + _dart_string(c["condition_id"])
@@ -75,6 +79,14 @@ class GramCareSymptomClassifier {{
 
   static const List<String> featureLabels = <String>[
     {feature_labels_dart},
+  ];
+
+  static const List<String> optionalPocFeatureIds = <String>[
+    {poc_ids_dart},
+  ];
+
+  static const List<String> dangerSignFeatureIds = <String>[
+    {danger_ids_dart},
   ];
 
   static final Map<String, int> _featureIndexMap = <String, int>{{
@@ -160,6 +172,7 @@ class GramCareSymptomClassifier {{
 
     final int presentCount = presentIds.length;
     if (assessedCount < minAssessedSymptoms || presentCount < minPresentSymptoms) {{
+      final Map<String, dynamic> safety = _buildSafetyAssessment(encoded, null);
       return <String, dynamic>{{
         'schema_version': schemaVersion,
         'model_version': modelVersion,
@@ -170,6 +183,10 @@ class GramCareSymptomClassifier {{
         'score_type': 'uncalibrated_model_score',
         'assessed_symptom_count': assessedCount,
         'present_symptom_count': presentCount,
+        'assessment_mode': safety['assessment_mode'],
+        'danger_sign_alert': safety['danger_sign_alert'],
+        'danger_signs_detected': safety['danger_signs_detected'],
+        'recommended_field_checks': safety['recommended_field_checks'],
         'notice': noticeAbstain,
       }};
     }}
@@ -210,6 +227,7 @@ class GramCareSymptomClassifier {{
       topClassIndex: topIdx,
       topProb: topScore,
     );
+    final Map<String, dynamic> safety = _buildSafetyAssessment(encoded, probs);
 
     return <String, dynamic>{{
       'schema_version': schemaVersion,
@@ -222,7 +240,90 @@ class GramCareSymptomClassifier {{
       'score_type': 'uncalibrated_model_score',
       'assessed_symptom_count': assessedCount,
       'present_symptom_count': presentCount,
+      'assessment_mode': safety['assessment_mode'],
+      'danger_sign_alert': safety['danger_sign_alert'],
+      'danger_signs_detected': safety['danger_signs_detected'],
+      'recommended_field_checks': safety['recommended_field_checks'],
       'notice': isUncertain ? noticeAbstain : noticeOk,
+    }};
+  }}
+
+  static double _valAt(List<double> encoded, String fid) {{
+    final int? idx = _featureIndexMap[fid];
+    return idx != null ? encoded[idx] : 0.5;
+  }}
+
+  static Map<String, dynamic> _buildSafetyAssessment(
+    List<double> encoded,
+    List<double>? probs,
+  ) {{
+    final bool hasPoc = optionalPocFeatureIds.any(
+      (fid) => _featureIndexMap.containsKey(fid) && encoded[_featureIndexMap[fid]!] != 0.5,
+    );
+    final String assessmentMode = hasPoc ? 'hybrid_with_poc_tests' : 'symptom_only';
+
+    final List<String> dangerSignsDetected = dangerSignFeatureIds
+        .where((fid) => _featureIndexMap.containsKey(fid) && encoded[_featureIndexMap[fid]!] == 1.0)
+        .toList();
+    final bool dangerSignAlert = dangerSignsDetected.isNotEmpty;
+
+    final List<String> checks = <String>[];
+    if (dangerSignAlert) {{
+      checks.add(
+        'URGENT: WHO-IMCI danger sign detected — prioritize immediate PHC or hospital referral.',
+      );
+    }}
+
+    if (probs == null) {{
+      checks.add(
+        'Assess at least 3 clinical symptoms/signs before automated triage scoring.',
+      );
+    }} else {{
+      final Map<String, double> condScores = <String, double>{{
+        for (int i = 0; i < conditions.length; i++)
+          conditions[i]['condition_id']!: probs[i],
+      }};
+
+      if (_valAt(encoded, 'malaria_rdt_positive') == 0.5 &&
+          ((condScores['malaria'] ?? 0.0) >= 0.18 ||
+              (_valAt(encoded, 'fever') == 1.0 &&
+                  _valAt(encoded, 'cough') != 1.0 &&
+                  _valAt(encoded, 'runny_nose') != 1.0))) {{
+        checks.add(
+          'Perform Malaria Rapid Diagnostic Test (RDT) — symptoms alone cannot safely rule out malaria.',
+        );
+      }}
+      if (_valAt(encoded, 'urine_dipstick_leukocytes') == 0.5 &&
+          _valAt(encoded, 'urine_dipstick_nitrites') == 0.5 &&
+          ((condScores['urinary_tract_infection'] ?? 0.0) >= 0.18 ||
+              _valAt(encoded, 'painful_urination') == 1.0 ||
+              _valAt(encoded, 'frequent_urination') == 1.0 ||
+              _valAt(encoded, 'back_pain') == 1.0)) {{
+        checks.add(
+          'Perform Urine Dipstick (leukocyte esterase / nitrites) or refer for urinalysis.',
+        );
+      }}
+      if (_valAt(encoded, 'cough') == 1.0 &&
+          (_valAt(encoded, 'fast_breathing_who_imci') == 0.5 ||
+              (condScores['pneumonia_lrti'] ?? 0.0) >= 0.20)) {{
+        checks.add(
+          'Count 60-second respiratory rate per WHO-IMCI age threshold and inspect for chest indrawing.',
+        );
+      }}
+      if (_valAt(encoded, 'diarrhea') == 1.0 ||
+          _valAt(encoded, 'vomiting') == 1.0 ||
+          _valAt(encoded, 'dehydration_signs') == 1.0) {{
+        checks.add(
+          'Assess hydration status (skin pinch, sunken eyes, fluid intake) and initiate ORS if appropriate.',
+        );
+      }}
+    }}
+
+    return <String, dynamic>{{
+      'assessment_mode': assessmentMode,
+      'danger_sign_alert': dangerSignAlert,
+      'danger_signs_detected': dangerSignsDetected,
+      'recommended_field_checks': checks,
     }};
   }}
 
@@ -377,6 +478,34 @@ def _build_golden_vectors(
                     "back_pain": 1,
                     "cough": 0,
                     "diarrhea": 0,
+                },
+            },
+        ),
+        (
+            "sparse_hybrid_malaria_rdt",
+            "CHW hybrid assessment with positive Malaria RDT",
+            {
+                "schema_version": "1.0",
+                "symptoms": {
+                    "fever": 1,
+                    "high_fever_38_5c": 1,
+                    "malaria_rdt_positive": 1,
+                    "cough": 0,
+                    "runny_nose": 0,
+                },
+            },
+        ),
+        (
+            "sparse_hybrid_uti_dipstick",
+            "CHW hybrid assessment with positive urine leukocytes & nitrites",
+            {
+                "schema_version": "1.0",
+                "symptoms": {
+                    "fever": 1,
+                    "urine_dipstick_leukocytes": 1,
+                    "urine_dipstick_nitrites": 1,
+                    "malaria_rdt_positive": 0,
+                    "cough": 0,
                 },
             },
         ),
