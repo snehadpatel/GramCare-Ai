@@ -1,0 +1,29 @@
+{
+  "data_label": "DEMO / SIMULATED DATA",
+  "villages": [
+    {
+      "village_id": "village_a",
+      "name": "Village A",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    {
+      "village_id": "village_b",
+      "name": "Village B",
+      "lat": 19.21,
+      "lng": 72.978
+    },
+    {
+      "village_id": "village_c",
+      "name": "Village C",
+      "lat": 19.35,
+      "lng": 73.05
+    },
+    {
+      "village_id": "village_d",
+      "name": "Village D",
+      "lat": 19.375,
+      "lng": 73.07
+    }
+  ]
+}

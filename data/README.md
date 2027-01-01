@@ -1,0 +1,11 @@
+# GramCare Data Directory
+
+All datasets in this directory come from verified **World Health Organization (WHO)** endpoints, **peer-reviewed open-access clinical studies**, **UCI / Italian Civil Protection benchmarks** (matching `Documentation/DATASET_STRATEGY.md` and `Documentation/LITERATURE_REVIEW.md`), or explicitly labelled **`DEMO / SIMULATED DATA`** fixtures.
+
+| Subdirectory | Contents | Source / Provenance | License | Role in GramCare |
+|---|---|---|---|---|
+| `data/who_surveillance/` | 8 WHO GHO JSON files (`MALARIA_EST_CASES`, `MALARIA_CONF_CASES`, `MALARIA_EST_INCIDENCE`, `WHS3_62` Measles, `MDG_0000000020` TB incidence, `WHS3_41` Diphtheria, `WHS3_45` Leprosy, `WHS3_49` Polio), `who_flunet_weekly_ind_tza.csv` (`1,020` weekly FluNet rows), and `who_normalized_reference.json` (`1,341` normalized records) | Official WHO GHO OData API (`https://ghoapi.azureedge.net/api/`) & WHO FluNet (`https://xmart-api-public.who.int/FLUMART/VIW_FNT`) | WHO Open Data / CC BY-NC-SA 3.0 IGO | Macro epidemiological surveillance context (`IND`, `TZA`) with `reported` vs `estimated` strictly separated |
+| `data/who_clinical/` | `feverstudyanalnew.dta` (`1,005` rows) & `thai_influenza_plos.csv` (`4,568` rows) | Zenodo `10.5281/zenodo.166713` (Swiss TPH WHO-IMCI Tanzania cohort) & `10.5281/zenodo.4938859` (Thai PLOS ONE ILI cohort) | CC BY 4.0 & CC0 1.0 | Primary patient-level training/evaluation (`feverstudyanalnew.dta`) & supplementary clinical ILI reference |
+| `data/uci_ckd/` | `chronic_kidney_disease.arff` (`400` rows, `25` attributes) | UCI Machine Learning Repository (`id=336`, Karaikudi, Tamil Nadu, India) | CC BY 4.0 | Paper 2 classifier methodology sanity-check (`ai/sanity_benchmarks.py`) |
+| `data/italian_covid_ts/` | `dpc-covid19-ita-regioni.csv` (`37,401` rows, `21` regions, `2020–2025`) | Italian Civil Protection (`github.com/pcm-dpc/COVID-19`) | CC BY 4.0 | Paper 3 spatio-temporal anomaly sanity-check (`ai/sanity_benchmarks.py`) |
+| `data/demo/` | `villages.json`, `demo_visits.json`, `expected_alerts.json` | Synthetically generated (`DEMO / SIMULATED DATA`) | Project Prototype | Canonical end-to-end demo scenario (`Week 1: 5 → Week 2: 7 → Week 3: 15`; `A: 3, B: 4, C: 18, D: 2`) |
