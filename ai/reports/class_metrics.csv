@@ -1,0 +1,6 @@
+class_index,condition_id,display_label,precision,recall,f1_score,support
+0,gastroenteritis,Acute Gastroenteritis,1.0000,0.8750,0.9333,16
+1,malaria,Malaria (Suspected Febrile Illness),0.8333,0.5000,0.6250,20
+2,pneumonia_lrti,Pneumonia / Lower Respiratory Infection,0.8857,1.0000,0.9394,31
+3,upper_respiratory_infection,Upper Respiratory Tract Infection (URTI),0.8136,0.9057,0.8571,53
+4,urinary_tract_infection,Urinary Tract Infection (UTI),0.3333,0.3333,0.3333,9

@@ -1,0 +1,9 @@
+--# GramCare AI — Limitations & Scope Boundaries
+
+1. **Pediatric Outpatient Cohort:** The primary clinical dataset (`10.5281/zenodo.166713`, Swiss TPH Tanzania Fever Study) covers children aged `2.1` to `131.0` months (`~0.2–10.9` years) presenting with fever (`99.6%` febrile). Generalization to adults or afebrile primary-care visits is unverified.
+2. **Symptom-Only Ceiling Without Lab Diagnostics:** Laboratory tests (`rdtmalaria`, `bsmalaria`, `urinecult`, `bloodcult`, `xray`) were intentionally excluded because field health workers collect structured symptoms offline. Overlapping febrile conditions (`malaria` vs `urinary_tract_infection` vs `upper_respiratory_infection`) cannot be definitively separated without point-of-care testing — making human review and Top-3 differential framing essential.
+3. **Sample Size & Class Imbalance:** After strict deduplication, the 5 scoped classes total `641` unique encounters (`urinary_tract_infection` has `49` total, `12` in held-out test), so minority-class F1 variance is non-trivial.
+4. **Uncalibrated Model Scores:** Random Forest balanced tree-vote fractions (`score_type: "uncalibrated_model_score"`) represent relative ranking scores, **not** calibrated clinical probabilities.
+5. **Excluded Low-Support Conditions:** Rare classes in the cohort (`typhoiddoc`: 33, `otitis`: 25, `skin`: 15, `meningitis`: 2) and undifferentiated fevers (`152`) are outside the 5 target classes and trigger `uncertain` / referral guidance when presentation is atypical.
+6. **Decision Support Only:** Outputs must never be presented as definitive medical diagnoses or treatment prescriptions.
+7. **Community Pattern Detection Boundaries:** While WHO GHO surveillance data (`data/who_surveillance/`) provides macro epidemiological context, Deliverable B thresholds and village scenarios (`DEMO / SIMULATED DATA`) are engineered for prototype verification rather than validated public-health alert thresholds.

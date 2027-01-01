@@ -1,0 +1,376 @@
+{
+  "dataset": "data/who_clinical/feverstudyanalnew.dta",
+  "doi": "10.5281/zenodo.166713",
+  "raw_rows": 1005,
+  "raw_columns": 749,
+  "distinct_raw_finaldiagcat1": 17,
+  "raw_finaldiagcat1_counts": {
+    "urti": 339,
+    "unknown": 152,
+    "pneumonianormxray": 105,
+    "malaria": 105,
+    "urineinfdoc": 53,
+    "gastrounknown": 47,
+    "typhoiddoc": 33,
+    "bronchiolitis": 31,
+    "viral diseases": 31,
+    "gastroviral": 28,
+    "pneumoniadoc": 26,
+    "bactparasitic diseases": 17,
+    "gastrobact": 12,
+    "sepsisdoc": 11,
+    "skinmucoinf": 11,
+    "meningitis": 2,
+    "gastroamoeba": 2
+  },
+  "scoped_rows_before_dedup": 746,
+  "exact_duplicates_on_selected_features": 97,
+  "scoped_rows_after_dedup": 649,
+  "cross_class_exact_feature_collisions": 16,
+  "within_class_1bit_near_duplicate_pairs": 357,
+  "age_months_min": 2.14,
+  "age_months_max": 131.02,
+  "splits": {
+    "train_rows": 422,
+    "val_rows": 98,
+    "test_rows": 129,
+    "train_class_counts": {
+      "upper_respiratory_infection": 172,
+      "pneumonia_lrti": 98,
+      "malaria": 66,
+      "gastroenteritis": 52,
+      "urinary_tract_infection": 34
+    },
+    "val_class_counts": {
+      "upper_respiratory_infection": 40,
+      "pneumonia_lrti": 24,
+      "malaria": 16,
+      "gastroenteritis": 12,
+      "urinary_tract_infection": 6
+    },
+    "test_class_counts": {
+      "upper_respiratory_infection": 53,
+      "pneumonia_lrti": 31,
+      "malaria": 20,
+      "gastroenteritis": 16,
+      "urinary_tract_infection": 9
+    }
+  },
+  "feature_frequencies": [
+    {
+      "feature_id": "fever",
+      "source_column": "fever",
+      "missing_count": 0,
+      "present_count": 743,
+      "present_pct": 99.6
+    },
+    {
+      "feature_id": "fever_gt_3_days",
+      "source_column": "fevermore3d",
+      "missing_count": 0,
+      "present_count": 73,
+      "present_pct": 9.79
+    },
+    {
+      "feature_id": "high_fever_38_5c",
+      "source_column": "high_fever_38_5",
+      "missing_count": 0,
+      "present_count": 331,
+      "present_pct": 44.37
+    },
+    {
+      "feature_id": "very_high_fever_39_5c",
+      "source_column": "very_high_fever_39_5",
+      "missing_count": 0,
+      "present_count": 83,
+      "present_pct": 11.13
+    },
+    {
+      "feature_id": "difficulty_drinking",
+      "source_column": "diffdrink",
+      "missing_count": 0,
+      "present_count": 11,
+      "present_pct": 1.47
+    },
+    {
+      "feature_id": "difficulty_eating",
+      "source_column": "diffeat",
+      "missing_count": 0,
+      "present_count": 28,
+      "present_pct": 3.75
+    },
+    {
+      "feature_id": "convulsions",
+      "source_column": "convul",
+      "missing_count": 0,
+      "present_count": 13,
+      "present_pct": 1.74
+    },
+    {
+      "feature_id": "headache",
+      "source_column": "headache",
+      "missing_count": 0,
+      "present_count": 44,
+      "present_pct": 5.9
+    },
+    {
+      "feature_id": "runny_nose",
+      "source_column": "runnose",
+      "missing_count": 0,
+      "present_count": 440,
+      "present_pct": 58.98
+    },
+    {
+      "feature_id": "cough",
+      "source_column": "cough",
+      "missing_count": 0,
+      "present_count": 434,
+      "present_pct": 58.18
+    },
+    {
+      "feature_id": "cough_gt_3_days",
+      "source_column": "coughmore3d",
+      "missing_count": 0,
+      "present_count": 122,
+      "present_pct": 16.35
+    },
+    {
+      "feature_id": "sore_throat",
+      "source_column": "throatpai",
+      "missing_count": 0,
+      "present_count": 4,
+      "present_pct": 0.54
+    },
+    {
+      "feature_id": "chest_pain",
+      "source_column": "chestpain",
+      "missing_count": 0,
+      "present_count": 2,
+      "present_pct": 0.27
+    },
+    {
+      "feature_id": "breathing_difficulty",
+      "source_column": "breath",
+      "missing_count": 0,
+      "present_count": 16,
+      "present_pct": 2.14
+    },
+    {
+      "feature_id": "fast_breathing_who_imci",
+      "source_column": "fast_breathing_who_imci",
+      "missing_count": 0,
+      "present_count": 235,
+      "present_pct": 31.5
+    },
+    {
+      "feature_id": "vomiting",
+      "source_column": "vomiting",
+      "missing_count": 0,
+      "present_count": 199,
+      "present_pct": 26.68
+    },
+    {
+      "feature_id": "diarrhea",
+      "source_column": "diarrhea",
+      "missing_count": 0,
+      "present_count": 91,
+      "present_pct": 12.2
+    },
+    {
+      "feature_id": "abdominal_pain",
+      "source_column": "abdopain",
+      "missing_count": 0,
+      "present_count": 130,
+      "present_pct": 17.43
+    },
+    {
+      "feature_id": "back_pain",
+      "source_column": "backpain",
+      "missing_count": 0,
+      "present_count": 3,
+      "present_pct": 0.4
+    },
+    {
+      "feature_id": "painful_urination",
+      "source_column": "urinepain",
+      "missing_count": 0,
+      "present_count": 19,
+      "present_pct": 2.55
+    },
+    {
+      "feature_id": "frequent_urination",
+      "source_column": "urinefreq",
+      "missing_count": 0,
+      "present_count": 24,
+      "present_pct": 3.22
+    },
+    {
+      "feature_id": "skin_problem",
+      "source_column": "skinprob",
+      "missing_count": 0,
+      "present_count": 47,
+      "present_pct": 6.3
+    },
+    {
+      "feature_id": "ear_pain",
+      "source_column": "earpain",
+      "missing_count": 0,
+      "present_count": 12,
+      "present_pct": 1.61
+    },
+    {
+      "feature_id": "ear_discharge",
+      "source_column": "eardis",
+      "missing_count": 0,
+      "present_count": 7,
+      "present_pct": 0.94
+    },
+    {
+      "feature_id": "body_limb_ache",
+      "source_column": "limbpain",
+      "missing_count": 0,
+      "present_count": 5,
+      "present_pct": 0.67
+    },
+    {
+      "feature_id": "dehydration_signs",
+      "source_column": "dehydrat",
+      "missing_count": 0,
+      "present_count": 69,
+      "present_pct": 9.25
+    },
+    {
+      "feature_id": "yellow_eyes",
+      "source_column": "yellowconj",
+      "missing_count": 0,
+      "present_count": 39,
+      "present_pct": 5.23
+    },
+    {
+      "feature_id": "jaundice",
+      "source_column": "jaundice",
+      "missing_count": 0,
+      "present_count": 28,
+      "present_pct": 3.75
+    },
+    {
+      "feature_id": "palm_pallor",
+      "source_column": "palmpallor",
+      "missing_count": 0,
+      "present_count": 425,
+      "present_pct": 56.97
+    },
+    {
+      "feature_id": "pale_nails",
+      "source_column": "palenails",
+      "missing_count": 0,
+      "present_count": 20,
+      "present_pct": 2.68
+    },
+    {
+      "feature_id": "red_pharynx",
+      "source_column": "redpharynx",
+      "missing_count": 0,
+      "present_count": 8,
+      "present_pct": 1.07
+    },
+    {
+      "feature_id": "enlarged_tonsils",
+      "source_column": "tonsilsbig",
+      "missing_count": 0,
+      "present_count": 12,
+      "present_pct": 1.61
+    },
+    {
+      "feature_id": "skin_rash",
+      "source_column": "rashother",
+      "missing_count": 0,
+      "present_count": 50,
+      "present_pct": 6.7
+    },
+    {
+      "feature_id": "chest_indrawing",
+      "source_column": "chestindra",
+      "missing_count": 0,
+      "present_count": 25,
+      "present_pct": 3.35
+    },
+    {
+      "feature_id": "nasal_flaring",
+      "source_column": "noseflap",
+      "missing_count": 0,
+      "present_count": 20,
+      "present_pct": 2.68
+    },
+    {
+      "feature_id": "grunting",
+      "source_column": "grunting",
+      "missing_count": 0,
+      "present_count": 5,
+      "present_pct": 0.67
+    },
+    {
+      "feature_id": "wheezing",
+      "source_column": "wheezing",
+      "missing_count": 0,
+      "present_count": 6,
+      "present_pct": 0.8
+    },
+    {
+      "feature_id": "tachycardia",
+      "source_column": "tachycardia",
+      "missing_count": 11,
+      "present_count": 89,
+      "present_pct": 11.93
+    },
+    {
+      "feature_id": "low_weight_sign",
+      "source_column": "weightlow",
+      "missing_count": 6,
+      "present_count": 24,
+      "present_pct": 3.22
+    },
+    {
+      "feature_id": "is_male",
+      "source_column": "is_male",
+      "missing_count": 0,
+      "present_count": 371,
+      "present_pct": 49.73
+    },
+    {
+      "feature_id": "age_infant_under_1yr",
+      "source_column": "age_infant_under_1yr",
+      "missing_count": 0,
+      "present_count": 247,
+      "present_pct": 33.11
+    },
+    {
+      "feature_id": "age_child_1_to_3yr",
+      "source_column": "age_child_1_to_3yr",
+      "missing_count": 0,
+      "present_count": 345,
+      "present_pct": 46.25
+    },
+    {
+      "feature_id": "spleen_enlarged",
+      "source_column": "spleenbig",
+      "missing_count": 0,
+      "present_count": 31,
+      "present_pct": 4.16
+    },
+    {
+      "feature_id": "liver_enlarged",
+      "source_column": "liverbig",
+      "missing_count": 0,
+      "present_count": 32,
+      "present_pct": 4.29
+    },
+    {
+      "feature_id": "recent_travel",
+      "source_column": "travel",
+      "missing_count": 2,
+      "present_count": 36,
+      "present_pct": 4.83
+    }
+  ]
+}
