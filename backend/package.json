@@ -1,0 +1,17 @@
+{
+  "name": "gramcare-backend",
+  "version": "1.0.0",
+  "description": "GramCare Node.js + Express synchronization, community outbreak pattern analysis, and dashboard API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
