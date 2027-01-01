@@ -1,0 +1,681 @@
+{
+  "canonical_demo_scenario": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "potential_outbreak_pattern",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 27,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 27
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 5,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 7,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 15,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 1,
+        "total_tracked_cases": 3,
+        "baseline_avg_cases": 0.67
+      },
+      "village_b": {
+        "active_window_cases": 2,
+        "total_tracked_cases": 4,
+        "baseline_avg_cases": 0.67
+      },
+      "village_c": {
+        "active_window_cases": 10,
+        "total_tracked_cases": 18,
+        "baseline_avg_cases": 2.67
+      },
+      "village_d": {
+        "active_window_cases": 2,
+        "total_tracked_cases": 2,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [
+      {
+        "syndrome_group": "respiratory_infection",
+        "villages": [
+          "village_c",
+          "village_d"
+        ],
+        "case_count": 12,
+        "supporting_case_ids": [
+          "demo-16",
+          "demo-23",
+          "demo-17",
+          "demo-24",
+          "demo-18",
+          "demo-25",
+          "demo-19",
+          "demo-20",
+          "demo-21",
+          "demo-22",
+          "demo-26",
+          "demo-27"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "status": "potential_outbreak_pattern",
+        "village_id": "village_c",
+        "related_villages": [
+          "village_d"
+        ],
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "case_count": 10,
+        "cluster_total_count": 12,
+        "baseline_count": 2.67,
+        "effective_baseline": 2.67,
+        "baseline_ratio": 3.75,
+        "condition_group": "respiratory_infection",
+        "reason_codes": [
+          "above_baseline",
+          "spatial_concentration",
+          "similar_symptoms",
+          "adjacent_village_cluster"
+        ],
+        "supporting_case_ids": [
+          "demo-16",
+          "demo-17",
+          "demo-18",
+          "demo-19",
+          "demo-20",
+          "demo-21",
+          "demo-22",
+          "demo-23",
+          "demo-24",
+          "demo-25",
+          "demo-26",
+          "demo-27"
+        ],
+        "notice": "Simulated potential pattern; human investigation required"
+      }
+    ]
+  },
+  "normal_background": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "no_alert",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 5,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 5
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 3,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 1,
+        "total_tracked_cases": 3,
+        "baseline_avg_cases": 0.67
+      },
+      "village_b": {
+        "active_window_cases": 1,
+        "total_tracked_cases": 1,
+        "baseline_avg_cases": 0.0
+      },
+      "village_c": {
+        "active_window_cases": 1,
+        "total_tracked_cases": 1,
+        "baseline_avg_cases": 0.0
+      },
+      "village_d": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [],
+    "alerts": []
+  },
+  "gradual_rising_trend": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "no_alert",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 9,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 9
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 3,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 5,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 5,
+        "total_tracked_cases": 9,
+        "baseline_avg_cases": 1.33
+      },
+      "village_b": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_c": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_d": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [],
+    "alerts": []
+  },
+  "sudden_single_village_concentration": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "potential_outbreak_pattern",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 16,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 16
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 14,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_b": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_c": {
+        "active_window_cases": 14,
+        "total_tracked_cases": 16,
+        "baseline_avg_cases": 0.67
+      },
+      "village_d": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [
+      {
+        "syndrome_group": "gastrointestinal_infection",
+        "villages": [
+          "village_c"
+        ],
+        "case_count": 14,
+        "supporting_case_ids": [
+          "sud-1",
+          "sud-8",
+          "sud-2",
+          "sud-9",
+          "sud-10",
+          "sud-3",
+          "sud-11",
+          "sud-4",
+          "sud-12",
+          "sud-5",
+          "sud-13",
+          "sud-6",
+          "sud-14",
+          "sud-7"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "status": "potential_outbreak_pattern",
+        "village_id": "village_c",
+        "related_villages": [],
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "case_count": 14,
+        "cluster_total_count": 14,
+        "baseline_count": 0.67,
+        "effective_baseline": 2.0,
+        "baseline_ratio": 7.0,
+        "condition_group": "gastrointestinal_infection",
+        "reason_codes": [
+          "above_baseline",
+          "spatial_concentration",
+          "similar_symptoms"
+        ],
+        "supporting_case_ids": [
+          "sud-1",
+          "sud-10",
+          "sud-11",
+          "sud-12",
+          "sud-13",
+          "sud-14",
+          "sud-2",
+          "sud-3",
+          "sud-4",
+          "sud-5",
+          "sud-6",
+          "sud-7",
+          "sud-8",
+          "sud-9"
+        ],
+        "notice": "Simulated potential pattern; human investigation required"
+      }
+    ]
+  },
+  "adjacent_villages_cluster": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "potential_outbreak_pattern",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 9,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 9
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 9,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_b": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_c": {
+        "active_window_cases": 5,
+        "total_tracked_cases": 5,
+        "baseline_avg_cases": 0.0
+      },
+      "village_d": {
+        "active_window_cases": 4,
+        "total_tracked_cases": 4,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [
+      {
+        "syndrome_group": "vector_borne_febrile",
+        "villages": [
+          "village_c",
+          "village_d"
+        ],
+        "case_count": 9,
+        "supporting_case_ids": [
+          "adj-c-1",
+          "adj-c-2",
+          "adj-c-3",
+          "adj-c-4",
+          "adj-c-5",
+          "adj-d-1",
+          "adj-d-2",
+          "adj-d-3",
+          "adj-d-4"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "status": "potential_outbreak_pattern",
+        "village_id": "village_c",
+        "related_villages": [
+          "village_d"
+        ],
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "case_count": 5,
+        "cluster_total_count": 9,
+        "baseline_count": 0.0,
+        "effective_baseline": 2.0,
+        "baseline_ratio": 2.5,
+        "condition_group": "vector_borne_febrile",
+        "reason_codes": [
+          "above_baseline",
+          "spatial_concentration",
+          "similar_symptoms",
+          "adjacent_village_cluster"
+        ],
+        "supporting_case_ids": [
+          "adj-c-1",
+          "adj-c-2",
+          "adj-c-3",
+          "adj-c-4",
+          "adj-c-5",
+          "adj-d-1",
+          "adj-d-2",
+          "adj-d-3",
+          "adj-d-4"
+        ],
+        "notice": "Simulated potential pattern; human investigation required"
+      }
+    ]
+  },
+  "mixed_unrelated_symptoms": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "no_alert",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 12,
+      "skipped_duplicate_status": 0,
+      "collapsed_duplicate_visit_id": 0,
+      "excluded_deleted": 0,
+      "collapsed_repeat_patient_visits": 0,
+      "active_cases": 12
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 12,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_a": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_b": {
+        "active_window_cases": 12,
+        "total_tracked_cases": 12,
+        "baseline_avg_cases": 0.0
+      },
+      "village_c": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      },
+      "village_d": {
+        "active_window_cases": 0,
+        "total_tracked_cases": 0,
+        "baseline_avg_cases": 0.0
+      }
+    },
+    "clusters": [],
+    "alerts": []
+  },
+  "sync_and_hygiene_edge_cases": {
+    "data_label": "DEMO / SIMULATED DATA",
+    "overall_status": "potential_outbreak_pattern",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-07",
+    "dedup_stats": {
+      "raw_records": 13,
+      "skipped_duplicate_status": 1,
+      "collapsed_duplicate_visit_id": 2,
+      "excluded_deleted": 2,
+      "collapsed_repeat_patient_visits": 1,
+      "active_cases": 7
+    },
+    "weekly_trend": [
+      {
+        "window_index": 1,
+        "window_start": "2026-11-10",
+        "window_end": "2026-11-16",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 2,
+        "window_start": "2026-11-17",
+        "window_end": "2026-11-23",
+        "total_cases": 1,
+        "is_active_window": false
+      },
+      {
+        "window_index": 3,
+        "window_start": "2026-11-24",
+        "window_end": "2026-11-30",
+        "total_cases": 0,
+        "is_active_window": false
+      },
+      {
+        "window_index": 4,
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "total_cases": 6,
+        "is_active_window": true
+      }
+    ],
+    "village_summary": {
+      "village_no_coords": {
+        "active_window_cases": 6,
+        "total_tracked_cases": 7,
+        "baseline_avg_cases": 0.33
+      }
+    },
+    "clusters": [
+      {
+        "syndrome_group": "gastrointestinal_infection",
+        "villages": [
+          "village_no_coords"
+        ],
+        "case_count": 6,
+        "supporting_case_ids": [
+          "hyg-1",
+          "hyg-2",
+          "hyg-3",
+          "hyg-4",
+          "hyg-5",
+          "hyg-6"
+        ]
+      }
+    ],
+    "alerts": [
+      {
+        "status": "potential_outbreak_pattern",
+        "village_id": "village_no_coords",
+        "related_villages": [],
+        "window_start": "2026-12-01",
+        "window_end": "2026-12-07",
+        "case_count": 6,
+        "cluster_total_count": 6,
+        "baseline_count": 0.0,
+        "effective_baseline": 2.0,
+        "baseline_ratio": 3.0,
+        "condition_group": "gastrointestinal_infection",
+        "reason_codes": [
+          "above_baseline",
+          "spatial_concentration",
+          "similar_symptoms"
+        ],
+        "supporting_case_ids": [
+          "hyg-1",
+          "hyg-2",
+          "hyg-3",
+          "hyg-4",
+          "hyg-5",
+          "hyg-6"
+        ],
+        "notice": "Simulated potential pattern; human investigation required"
+      }
+    ]
+  }
+}

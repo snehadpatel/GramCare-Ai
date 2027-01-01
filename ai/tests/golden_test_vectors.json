@@ -1,0 +1,2754 @@
+[
+  {
+    "vector_id": "clean_gastroenteritis_1",
+    "description": "Held-out clean sample for Acute Gastroenteritis",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.361839
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.28818
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.160307
+        }
+      ],
+      "contributing_symptoms": [
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.007173
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "clean_gastroenteritis_2",
+    "description": "Held-out clean sample for Acute Gastroenteritis",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 1,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 1,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 1,
+        "diarrhea": 1,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 1,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "gastroenteritis",
+          "label": "Acute Gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "score": 0.862358
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.070756
+        }
+      ],
+      "contributing_symptoms": [
+        "diarrhea",
+        "high_fever_38_5c",
+        "dehydration_signs",
+        "vomiting"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "diarrhea",
+          "label": "Diarrhea",
+          "marginal_score_delta": 0.633952
+        },
+        {
+          "feature_id": "high_fever_38_5c",
+          "label": "High Fever (>= 38.5\u00b0C)",
+          "marginal_score_delta": 0.010352
+        },
+        {
+          "feature_id": "dehydration_signs",
+          "label": "Signs of Dehydration",
+          "marginal_score_delta": 0.003145
+        },
+        {
+          "feature_id": "vomiting",
+          "label": "Vomiting",
+          "marginal_score_delta": 0.00233
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 10,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_gastroenteritis_3",
+    "description": "Held-out clean sample for Acute Gastroenteritis",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 1,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 1,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 0,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 1,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "gastroenteritis",
+          "label": "Acute Gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "score": 0.790322
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.112049
+        }
+      ],
+      "contributing_symptoms": [
+        "diarrhea"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "diarrhea",
+          "label": "Diarrhea",
+          "marginal_score_delta": 0.587469
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 5,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_malaria_1",
+    "description": "Held-out clean sample for Malaria (Suspected Febrile Illness)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 1,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.367426
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.341155
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.137069
+        }
+      ],
+      "contributing_symptoms": [
+        "very_high_fever_39_5c",
+        "high_fever_38_5c",
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "very_high_fever_39_5c",
+          "label": "Very High Fever (>= 39.5\u00b0C)",
+          "marginal_score_delta": 0.082855
+        },
+        {
+          "feature_id": "high_fever_38_5c",
+          "label": "High Fever (>= 38.5\u00b0C)",
+          "marginal_score_delta": 0.021037
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.012711
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 5,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "clean_malaria_2",
+    "description": "Held-out clean sample for Malaria (Suspected Febrile Illness)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 1,
+        "liver_enlarged": 1,
+        "recent_travel": 1
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.472426
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.288455
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.162223
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "cough",
+        "liver_enlarged",
+        "palm_pallor",
+        "vomiting"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.208946
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.170849
+        },
+        {
+          "feature_id": "liver_enlarged",
+          "label": "Enlarged Liver (Hepatomegaly)",
+          "marginal_score_delta": 0.008271
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.004051
+        },
+        {
+          "feature_id": "vomiting",
+          "label": "Vomiting",
+          "marginal_score_delta": 0.001739
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 8,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_malaria_3",
+    "description": "Held-out clean sample for Malaria (Suspected Febrile Illness)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 1,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 1,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 1,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 1,
+        "liver_enlarged": 1,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.72309
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.136496
+        },
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.098294
+        }
+      ],
+      "contributing_symptoms": [
+        "spleen_enlarged",
+        "yellow_eyes",
+        "very_high_fever_39_5c",
+        "fast_breathing_who_imci",
+        "high_fever_38_5c"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "spleen_enlarged",
+          "label": "Enlarged Spleen (Splenomegaly)",
+          "marginal_score_delta": 0.105656
+        },
+        {
+          "feature_id": "yellow_eyes",
+          "label": "Yellow Eyes (Conjunctiva)",
+          "marginal_score_delta": 0.083125
+        },
+        {
+          "feature_id": "very_high_fever_39_5c",
+          "label": "Very High Fever (>= 39.5\u00b0C)",
+          "marginal_score_delta": 0.04773
+        },
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.033347
+        },
+        {
+          "feature_id": "high_fever_38_5c",
+          "label": "High Fever (>= 38.5\u00b0C)",
+          "marginal_score_delta": 0.011428
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 10,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_pneumonia_lrti_1",
+    "description": "Held-out clean sample for Pneumonia / Lower Respiratory Infection",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 1,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": 1,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 1,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 0,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 1,
+        "nasal_flaring": 1,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 1,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.659452
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.114248
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.095859
+        }
+      ],
+      "contributing_symptoms": [
+        "chest_indrawing",
+        "fast_breathing_who_imci",
+        "cough",
+        "cough_gt_3_days",
+        "is_male"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "chest_indrawing",
+          "label": "Lower Chest Wall Indrawing",
+          "marginal_score_delta": 0.177165
+        },
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.173216
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.055041
+        },
+        {
+          "feature_id": "cough_gt_3_days",
+          "label": "Cough > 3 Days",
+          "marginal_score_delta": 0.030223
+        },
+        {
+          "feature_id": "is_male",
+          "label": "Sex: Male",
+          "marginal_score_delta": 0.010244
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 12,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_pneumonia_lrti_2",
+    "description": "Held-out clean sample for Pneumonia / Lower Respiratory Infection",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 1,
+        "cough": 1,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 1,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.460105
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.260985
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.174618
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "cough"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.112591
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.067692
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 9,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_pneumonia_lrti_3",
+    "description": "Held-out clean sample for Pneumonia / Lower Respiratory Infection",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 1,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 1,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 1,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 1,
+        "nasal_flaring": 1,
+        "grunting": 1,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 1,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 1,
+        "liver_enlarged": 1,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.565523
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.242517
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.093341
+        }
+      ],
+      "contributing_symptoms": [
+        "chest_indrawing",
+        "fast_breathing_who_imci",
+        "cough",
+        "liver_enlarged"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "chest_indrawing",
+          "label": "Lower Chest Wall Indrawing",
+          "marginal_score_delta": 0.161288
+        },
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.122463
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.051743
+        },
+        {
+          "feature_id": "liver_enlarged",
+          "label": "Enlarged Liver (Hepatomegaly)",
+          "marginal_score_delta": 0.007729
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 14,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_upper_respiratory_infection_1",
+    "description": "Held-out clean sample for Upper Respiratory Tract Infection (URTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 1,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.359745
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.27741
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.172361
+        }
+      ],
+      "contributing_symptoms": [
+        "runny_nose"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "runny_nose",
+          "label": "Runny Nose / Coryza",
+          "marginal_score_delta": 0.187468
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "clean_upper_respiratory_infection_2",
+    "description": "Held-out clean sample for Upper Respiratory Tract Infection (URTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.537545
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.194237
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.162927
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "cough",
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.24406
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.181118
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.004051
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_upper_respiratory_infection_3",
+    "description": "Held-out clean sample for Upper Respiratory Tract Infection (URTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": 1,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.477029
+        },
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.177155
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.150424
+        }
+      ],
+      "contributing_symptoms": [
+        "cough",
+        "is_male",
+        "palm_pallor",
+        "cough_gt_3_days"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.234832
+        },
+        {
+          "feature_id": "is_male",
+          "label": "Sex: Male",
+          "marginal_score_delta": 0.025163
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.019053
+        },
+        {
+          "feature_id": "cough_gt_3_days",
+          "label": "Cough > 3 Days",
+          "marginal_score_delta": 0.002732
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 6,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_urinary_tract_infection_1",
+    "description": "Held-out clean sample for Urinary Tract Infection (UTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.39346
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.261053
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.152007
+        }
+      ],
+      "contributing_symptoms": [
+        "age_child_1_to_3yr",
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "age_child_1_to_3yr",
+          "label": "Age: Young Child (1\u20133 Years)",
+          "marginal_score_delta": 0.03162
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.007173
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_urinary_tract_infection_2",
+    "description": "Held-out clean sample for Urinary Tract Infection (UTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 1,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 1,
+        "difficulty_drinking": 1,
+        "difficulty_eating": 1,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 1,
+        "jaundice": 1,
+        "palm_pallor": 1,
+        "pale_nails": 1,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 1,
+        "liver_enlarged": 1,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.774428
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.15823
+        }
+      ],
+      "contributing_symptoms": [
+        "yellow_eyes",
+        "spleen_enlarged",
+        "very_high_fever_39_5c",
+        "high_fever_38_5c",
+        "jaundice"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "yellow_eyes",
+          "label": "Yellow Eyes (Conjunctiva)",
+          "marginal_score_delta": 0.156201
+        },
+        {
+          "feature_id": "spleen_enlarged",
+          "label": "Enlarged Spleen (Splenomegaly)",
+          "marginal_score_delta": 0.11243
+        },
+        {
+          "feature_id": "very_high_fever_39_5c",
+          "label": "Very High Fever (>= 39.5\u00b0C)",
+          "marginal_score_delta": 0.061998
+        },
+        {
+          "feature_id": "high_fever_38_5c",
+          "label": "High Fever (>= 38.5\u00b0C)",
+          "marginal_score_delta": 0.035571
+        },
+        {
+          "feature_id": "jaundice",
+          "label": "Jaundice",
+          "marginal_score_delta": 0.032365
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 14,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "clean_urinary_tract_infection_3",
+    "description": "Held-out clean sample for Urinary Tract Infection (UTI)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 1,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 1,
+        "cough": 1,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.432544
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.256154
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.196682
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "cough"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.096738
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.067692
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 8,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_1",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": null,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 1,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": null,
+        "chest_pain": null,
+        "breathing_difficulty": null,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": null,
+        "ear_discharge": null,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": null,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": null,
+        "age_infant_under_1yr": null,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": null
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.37086
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.257496
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.169165
+        }
+      ],
+      "contributing_symptoms": [
+        "runny_nose"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "runny_nose",
+          "label": "Runny Nose / Coryza",
+          "marginal_score_delta": 0.199906
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 34,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_2",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": null,
+        "fever_gt_3_days": null,
+        "high_fever_38_5c": null,
+        "very_high_fever_39_5c": 1,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": null,
+        "runny_nose": 0,
+        "cough": null,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": null,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": null,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": null,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": null,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": null,
+        "chest_indrawing": null,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": null,
+        "is_male": null,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": null,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.273999
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.243148
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.224746
+        }
+      ],
+      "contributing_symptoms": [
+        "very_high_fever_39_5c",
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "very_high_fever_39_5c",
+          "label": "Very High Fever (>= 39.5\u00b0C)",
+          "marginal_score_delta": 0.045568
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.005
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 31,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_3",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": null,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": null,
+        "difficulty_drinking": 0,
+        "difficulty_eating": 0,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": null,
+        "sore_throat": 0,
+        "chest_pain": null,
+        "breathing_difficulty": null,
+        "fast_breathing_who_imci": 1,
+        "vomiting": 0,
+        "diarrhea": null,
+        "abdominal_pain": null,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": null,
+        "body_limb_ache": 0,
+        "dehydration_signs": null,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": null,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": null,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": null,
+        "is_male": 0,
+        "age_infant_under_1yr": null,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": null,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.458552
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.218307
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.152225
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "cough"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.170717
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.115021
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 31,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_4",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": null,
+        "high_fever_38_5c": null,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": null,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": null,
+        "cough_gt_3_days": null,
+        "sore_throat": null,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": null,
+        "diarrhea": null,
+        "abdominal_pain": null,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": null,
+        "ear_discharge": null,
+        "body_limb_ache": 0,
+        "dehydration_signs": null,
+        "yellow_eyes": null,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": null,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": null,
+        "low_weight_sign": null,
+        "is_male": null,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.285885
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.241271
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.214898
+        }
+      ],
+      "contributing_symptoms": [
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.006928
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 27,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_5",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": null,
+        "fever_gt_3_days": null,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": 0,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": null,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": null,
+        "painful_urination": 0,
+        "frequent_urination": null,
+        "skin_problem": null,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": null,
+        "dehydration_signs": 0,
+        "yellow_eyes": null,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": null,
+        "red_pharynx": null,
+        "enlarged_tonsils": null,
+        "skin_rash": null,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": 0,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": null,
+        "liver_enlarged": null,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.390638
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.25114
+        },
+        {
+          "condition_id": "gastroenteritis",
+          "label": "Acute Gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "score": 0.149937
+        }
+      ],
+      "contributing_symptoms": [
+        "age_child_1_to_3yr",
+        "is_male",
+        "palm_pallor"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "age_child_1_to_3yr",
+          "label": "Age: Young Child (1\u20133 Years)",
+          "marginal_score_delta": 0.040122
+        },
+        {
+          "feature_id": "is_male",
+          "label": "Sex: Male",
+          "marginal_score_delta": 0.009717
+        },
+        {
+          "feature_id": "palm_pallor",
+          "label": "Palmar Pallor (Anemia Sign)",
+          "marginal_score_delta": 0.007173
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 30,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_6",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": 1,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": null,
+        "difficulty_drinking": 0,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 0,
+        "cough": null,
+        "cough_gt_3_days": 1,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": 0,
+        "vomiting": 0,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": null,
+        "painful_urination": 0,
+        "frequent_urination": null,
+        "skin_problem": null,
+        "ear_pain": null,
+        "ear_discharge": 0,
+        "body_limb_ache": null,
+        "dehydration_signs": null,
+        "yellow_eyes": 0,
+        "jaundice": 0,
+        "palm_pallor": 1,
+        "pale_nails": null,
+        "red_pharynx": null,
+        "enlarged_tonsils": null,
+        "skin_rash": null,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": 0,
+        "low_weight_sign": null,
+        "is_male": null,
+        "age_infant_under_1yr": null,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.322484
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.233222
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.165265
+        }
+      ],
+      "contributing_symptoms": [
+        "fever_gt_3_days"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fever_gt_3_days",
+          "label": "Fever > 3 Days",
+          "marginal_score_delta": 0.013739
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 29,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_7",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "fever_gt_3_days": null,
+        "high_fever_38_5c": null,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": 0,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": 0,
+        "runny_nose": 1,
+        "cough": null,
+        "cough_gt_3_days": 0,
+        "sore_throat": 0,
+        "chest_pain": 0,
+        "breathing_difficulty": 0,
+        "fast_breathing_who_imci": null,
+        "vomiting": 1,
+        "diarrhea": 0,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": null,
+        "dehydration_signs": null,
+        "yellow_eyes": null,
+        "jaundice": null,
+        "palm_pallor": 1,
+        "pale_nails": null,
+        "red_pharynx": null,
+        "enlarged_tonsils": 0,
+        "skin_rash": 0,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": 0,
+        "tachycardia": null,
+        "low_weight_sign": 0,
+        "is_male": 0,
+        "age_infant_under_1yr": null,
+        "age_child_1_to_3yr": 0,
+        "spleen_enlarged": 0,
+        "liver_enlarged": null,
+        "recent_travel": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.297559
+        },
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.29659
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.200008
+        }
+      ],
+      "contributing_symptoms": [
+        "runny_nose"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "runny_nose",
+          "label": "Runny Nose / Coryza",
+          "marginal_score_delta": 0.061856
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 31,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "partial_unknown_8",
+    "description": "Held-out partially assessed encounter (contains null/unknown symptoms)",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": null,
+        "fever_gt_3_days": 0,
+        "high_fever_38_5c": 0,
+        "very_high_fever_39_5c": 0,
+        "difficulty_drinking": null,
+        "difficulty_eating": null,
+        "convulsions": 0,
+        "headache": null,
+        "runny_nose": 0,
+        "cough": 1,
+        "cough_gt_3_days": null,
+        "sore_throat": null,
+        "chest_pain": 0,
+        "breathing_difficulty": null,
+        "fast_breathing_who_imci": 0,
+        "vomiting": null,
+        "diarrhea": null,
+        "abdominal_pain": 0,
+        "back_pain": 0,
+        "painful_urination": 0,
+        "frequent_urination": 0,
+        "skin_problem": 0,
+        "ear_pain": 0,
+        "ear_discharge": 0,
+        "body_limb_ache": 0,
+        "dehydration_signs": 0,
+        "yellow_eyes": 0,
+        "jaundice": null,
+        "palm_pallor": null,
+        "pale_nails": 0,
+        "red_pharynx": 0,
+        "enlarged_tonsils": 0,
+        "skin_rash": null,
+        "chest_indrawing": 0,
+        "nasal_flaring": 0,
+        "grunting": 0,
+        "wheezing": null,
+        "tachycardia": null,
+        "low_weight_sign": null,
+        "is_male": 1,
+        "age_infant_under_1yr": 0,
+        "age_child_1_to_3yr": 1,
+        "spleen_enlarged": 0,
+        "liver_enlarged": 0,
+        "recent_travel": null
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.431583
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.165722
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.159326
+        }
+      ],
+      "contributing_symptoms": [
+        "cough",
+        "is_male"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.182635
+        },
+        {
+          "feature_id": "is_male",
+          "label": "Sex: Male",
+          "marginal_score_delta": 0.002249
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 29,
+      "present_symptom_count": 3,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "sparse_map_gastroenteritis",
+    "description": "Minimal mobile form entry for gastroenteritis",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "vomiting": 1,
+        "diarrhea": 1,
+        "dehydration_signs": 1,
+        "abdominal_pain": 1,
+        "cough": 0,
+        "fast_breathing_who_imci": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "gastroenteritis",
+          "label": "Acute Gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "score": 0.812911
+        },
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.070186
+        }
+      ],
+      "contributing_symptoms": [
+        "diarrhea",
+        "dehydration_signs",
+        "abdominal_pain"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "diarrhea",
+          "label": "Diarrhea",
+          "marginal_score_delta": 0.505729
+        },
+        {
+          "feature_id": "dehydration_signs",
+          "label": "Signs of Dehydration",
+          "marginal_score_delta": 0.074394
+        },
+        {
+          "feature_id": "abdominal_pain",
+          "label": "Abdominal Pain",
+          "marginal_score_delta": 0.012753
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 7,
+      "present_symptom_count": 5,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "sparse_map_pneumonia",
+    "description": "Minimal mobile form entry for WHO-IMCI pneumonia",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "cough": 1,
+        "breathing_difficulty": 1,
+        "fast_breathing_who_imci": 1,
+        "chest_indrawing": 1,
+        "diarrhea": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "pneumonia_lrti",
+          "label": "Pneumonia / Lower Respiratory Infection",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.668936
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.122009
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.119583
+        }
+      ],
+      "contributing_symptoms": [
+        "fast_breathing_who_imci",
+        "chest_indrawing",
+        "cough",
+        "breathing_difficulty"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fast_breathing_who_imci",
+          "label": "Fast Breathing (WHO IMCI)",
+          "marginal_score_delta": 0.155636
+        },
+        {
+          "feature_id": "chest_indrawing",
+          "label": "Lower Chest Wall Indrawing",
+          "marginal_score_delta": 0.137703
+        },
+        {
+          "feature_id": "cough",
+          "label": "Cough",
+          "marginal_score_delta": 0.081811
+        },
+        {
+          "feature_id": "breathing_difficulty",
+          "label": "Breathing Difficulty",
+          "marginal_score_delta": 0.041164
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 6,
+      "present_symptom_count": 5,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "sparse_map_uti",
+    "description": "Minimal urinary encounter",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "painful_urination": 1,
+        "frequent_urination": 1,
+        "back_pain": 1,
+        "cough": 0,
+        "diarrhea": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "ok",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.405054
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.235555
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.191938
+        }
+      ],
+      "contributing_symptoms": [
+        "frequent_urination"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "frequent_urination",
+          "label": "Frequent Urination",
+          "marginal_score_delta": 0.0439
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 6,
+      "present_symptom_count": 4,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+    }
+  },
+  {
+    "vector_id": "abstain_insufficient_two_symptoms",
+    "description": "Only 2 symptoms assessed -> insufficient_information",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "cough": 1
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "insufficient_information",
+      "possible_conditions": [],
+      "contributing_symptoms": [
+        "fever",
+        "cough"
+      ],
+      "contributing_symptom_details": [],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 2,
+      "present_symptom_count": 2,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "abstain_all_absent",
+    "description": "All symptoms explicitly 0 -> insufficient_information",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "insufficient_information",
+      "possible_conditions": [],
+      "contributing_symptoms": [],
+      "contributing_symptom_details": [],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 45,
+      "present_symptom_count": 0,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "uncertain_single_nonspecific_fever",
+    "description": "Single non-specific fever with minimal info -> uncertain",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 1,
+        "cough": 0,
+        "diarrhea": 0,
+        "skin_rash": 0
+      }
+    },
+    "expected_valid": true,
+    "expected_output": {
+      "schema_version": "1.0",
+      "model_version": "gramcare-symptoms-v1.2",
+      "status": "uncertain",
+      "possible_conditions": [
+        {
+          "condition_id": "urinary_tract_infection",
+          "label": "Urinary Tract Infection (UTI)",
+          "syndrome_group": "urinary_infection",
+          "score": 0.356468
+        },
+        {
+          "condition_id": "malaria",
+          "label": "Malaria (Suspected Febrile Illness)",
+          "syndrome_group": "vector_borne_febrile",
+          "score": 0.24779
+        },
+        {
+          "condition_id": "upper_respiratory_infection",
+          "label": "Upper Respiratory Tract Infection (URTI)",
+          "syndrome_group": "respiratory_infection",
+          "score": 0.214837
+        }
+      ],
+      "contributing_symptoms": [
+        "fever"
+      ],
+      "contributing_symptom_details": [
+        {
+          "feature_id": "fever",
+          "label": "Fever",
+          "marginal_score_delta": 0.0
+        }
+      ],
+      "score_type": "uncalibrated_model_score",
+      "assessed_symptom_count": 4,
+      "present_symptom_count": 1,
+      "notice": "AI-assisted possible conditions only; not a medical diagnosis. Human assessment required due to insufficient or uncertain symptom information."
+    }
+  },
+  {
+    "vector_id": "invalid_missing_schema",
+    "description": "Missing schema_version",
+    "input": {
+      "symptoms": {
+        "fever": 1
+      }
+    },
+    "expected_valid": false,
+    "expected_output": null
+  },
+  {
+    "vector_id": "invalid_unknown_symptom",
+    "description": "Unknown symptom key",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "made_up_symptom": 1
+      }
+    },
+    "expected_valid": false,
+    "expected_output": null
+  },
+  {
+    "vector_id": "invalid_wrong_list_len",
+    "description": "Wrong fixed vector length",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": [
+        1,
+        0,
+        1
+      ]
+    },
+    "expected_valid": false,
+    "expected_output": null
+  },
+  {
+    "vector_id": "invalid_bad_value",
+    "description": "Unsupported symptom value 2",
+    "input": {
+      "schema_version": "1.0",
+      "symptoms": {
+        "fever": 2
+      }
+    },
+    "expected_valid": false,
+    "expected_output": null
+  }
+]

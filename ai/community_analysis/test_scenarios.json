@@ -1,0 +1,1285 @@
+{
+  "data_label": "DEMO / SIMULATED DATA",
+  "scenarios": [
+    {
+      "scenario_id": "canonical_demo_scenario",
+      "description": "Canonical GramCare Demo: Week trend 5->7->15; Village A=3, B=4, C=18 (alert), D=2 adjacent similar cases.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "demo-1",
+          "patient_id": "p-1",
+          "visit_date": "2026-11-18",
+          "synced_at": "2026-11-18T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-2",
+          "patient_id": "p-2",
+          "visit_date": "2026-11-19",
+          "synced_at": "2026-11-19T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-3",
+          "patient_id": "p-3",
+          "visit_date": "2026-11-18",
+          "synced_at": "2026-11-18T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-4",
+          "patient_id": "p-4",
+          "visit_date": "2026-11-20",
+          "synced_at": "2026-11-20T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-5",
+          "patient_id": "p-5",
+          "visit_date": "2026-11-22",
+          "synced_at": "2026-11-22T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-6",
+          "patient_id": "p-6",
+          "visit_date": "2026-11-25",
+          "synced_at": "2026-11-25T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-7",
+          "patient_id": "p-7",
+          "visit_date": "2026-11-26",
+          "synced_at": "2026-11-26T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-8",
+          "patient_id": "p-8",
+          "visit_date": "2026-11-24",
+          "synced_at": "2026-11-24T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-9",
+          "patient_id": "p-9",
+          "visit_date": "2026-11-25",
+          "synced_at": "2026-11-25T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-10",
+          "patient_id": "p-10",
+          "visit_date": "2026-11-27",
+          "synced_at": "2026-11-27T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-11",
+          "patient_id": "p-11",
+          "visit_date": "2026-11-28",
+          "synced_at": "2026-11-28T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-12",
+          "patient_id": "p-12",
+          "visit_date": "2026-11-29",
+          "synced_at": "2026-11-29T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-13",
+          "patient_id": "p-13",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-14",
+          "patient_id": "p-14",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-15",
+          "patient_id": "p-15",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-16",
+          "patient_id": "p-16",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-17",
+          "patient_id": "p-17",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-18",
+          "patient_id": "p-18",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-19",
+          "patient_id": "p-19",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-20",
+          "patient_id": "p-20",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-21",
+          "patient_id": "p-21",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-22",
+          "patient_id": "p-22",
+          "visit_date": "2026-12-07",
+          "synced_at": "2026-12-07T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-23",
+          "patient_id": "p-23",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-24",
+          "patient_id": "p-24",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-25",
+          "patient_id": "p-25",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-26",
+          "patient_id": "p-26",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "demo-27",
+          "patient_id": "p-27",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "normal_background",
+      "description": "Normal sporadic background cases across villages -> no alerts.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "norm-1",
+          "patient_id": "np-1",
+          "visit_date": "2026-11-18",
+          "synced_at": "2026-11-18T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "norm-2",
+          "patient_id": "np-2",
+          "visit_date": "2026-11-25",
+          "synced_at": "2026-11-25T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "norm-3",
+          "patient_id": "np-3",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "norm-4",
+          "patient_id": "np-4",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "pneumonia_lrti",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "norm-5",
+          "patient_id": "np-5",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "gradual_rising_trend",
+      "description": "Visible upward trend (1 -> 3 -> 5) below min_alert_cases=6 -> trend recorded, no alert.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "grad-1",
+          "patient_id": "gp-1",
+          "visit_date": "2026-11-19",
+          "synced_at": "2026-11-19T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-2",
+          "patient_id": "gp-2",
+          "visit_date": "2026-11-24",
+          "synced_at": "2026-11-24T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-3",
+          "patient_id": "gp-3",
+          "visit_date": "2026-11-26",
+          "synced_at": "2026-11-26T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-4",
+          "patient_id": "gp-4",
+          "visit_date": "2026-11-29",
+          "synced_at": "2026-11-29T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-5",
+          "patient_id": "gp-5",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-6",
+          "patient_id": "gp-6",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-7",
+          "patient_id": "gp-7",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-8",
+          "patient_id": "gp-8",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "grad-9",
+          "patient_id": "gp-9",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_a",
+          "lat": 19.076,
+          "lng": 72.8777,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sudden_single_village_concentration",
+      "description": "Sudden gastroenteritis spike (14 cases) in Village C -> potential outbreak alert.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "sud-b1",
+          "patient_id": "sp-b1",
+          "visit_date": "2026-11-18",
+          "synced_at": "2026-11-18T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-b2",
+          "patient_id": "sp-b2",
+          "visit_date": "2026-11-26",
+          "synced_at": "2026-11-26T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-1",
+          "patient_id": "sp-1",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-2",
+          "patient_id": "sp-2",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-3",
+          "patient_id": "sp-3",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-4",
+          "patient_id": "sp-4",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-5",
+          "patient_id": "sp-5",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-6",
+          "patient_id": "sp-6",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-7",
+          "patient_id": "sp-7",
+          "visit_date": "2026-12-07",
+          "synced_at": "2026-12-07T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-8",
+          "patient_id": "sp-8",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-9",
+          "patient_id": "sp-9",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-10",
+          "patient_id": "sp-10",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-11",
+          "patient_id": "sp-11",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-12",
+          "patient_id": "sp-12",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-13",
+          "patient_id": "sp-13",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "sud-14",
+          "patient_id": "sp-14",
+          "visit_date": "2026-12-07",
+          "synced_at": "2026-12-07T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "adjacent_villages_cluster",
+      "description": "Moderate malaria counts in two adjacent villages (5 + 4 = 9 within 10km) -> cluster & alert.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "adj-c-1",
+          "patient_id": "ap-c-1",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-c-2",
+          "patient_id": "ap-c-2",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-c-3",
+          "patient_id": "ap-c-3",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-c-4",
+          "patient_id": "ap-c-4",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-c-5",
+          "patient_id": "ap-c-5",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_c",
+          "lat": 19.35,
+          "lng": 73.05,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-d-1",
+          "patient_id": "ap-d-1",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-d-2",
+          "patient_id": "ap-d-2",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-d-3",
+          "patient_id": "ap-d-3",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "adj-d-4",
+          "patient_id": "ap-d-4",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_d",
+          "lat": 19.375,
+          "lng": 73.07,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "mixed_unrelated_symptoms",
+      "description": "12 cases in Village B across 4 unrelated syndrome groups -> avoids false mixed cluster alert.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_a": {
+          "name": "Village A",
+          "lat": 19.076,
+          "lng": 72.8777
+        },
+        "village_b": {
+          "name": "Village B",
+          "lat": 19.21,
+          "lng": 72.978
+        },
+        "village_c": {
+          "name": "Village C",
+          "lat": 19.35,
+          "lng": 73.05
+        },
+        "village_d": {
+          "name": "Village D",
+          "lat": 19.375,
+          "lng": 73.07
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "mix-1",
+          "patient_id": "mp-1",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-2",
+          "patient_id": "mp-2",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-3",
+          "patient_id": "mp-3",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-4",
+          "patient_id": "mp-4",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-5",
+          "patient_id": "mp-5",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-6",
+          "patient_id": "mp-6",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-7",
+          "patient_id": "mp-7",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-8",
+          "patient_id": "mp-8",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-9",
+          "patient_id": "mp-9",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "malaria",
+          "syndrome_group": "vector_borne_febrile",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-10",
+          "patient_id": "mp-10",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-11",
+          "patient_id": "mp-11",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "mix-12",
+          "patient_id": "mp-12",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_b",
+          "lat": 19.21,
+          "lng": 72.978,
+          "condition_id": "urinary_tract_infection",
+          "syndrome_group": "urinary_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    },
+    {
+      "scenario_id": "sync_and_hygiene_edge_cases",
+      "description": "Duplicate syncs, deleted/corrected visits, repeat patient visits, late upload, and missing coordinates.",
+      "window_end": "2026-12-07",
+      "villages": {
+        "village_no_coords": {
+          "name": "Remote Hamlet",
+          "lat": null,
+          "lng": null
+        }
+      },
+      "visits": [
+        {
+          "visit_id": "hyg-1",
+          "patient_id": "hp-1",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-01T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-2",
+          "patient_id": "hp-2",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-3",
+          "patient_id": "hp-3",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-4",
+          "patient_id": "hp-4",
+          "visit_date": "2026-12-04",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-5",
+          "patient_id": "hp-5",
+          "visit_date": "2026-12-05",
+          "synced_at": "2026-12-05T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-6",
+          "patient_id": "hp-6",
+          "visit_date": "2026-12-06",
+          "synced_at": "2026-12-06T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-1",
+          "patient_id": "hp-1",
+          "visit_date": "2026-12-01",
+          "synced_at": "2026-12-02T09:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-dup",
+          "patient_id": "hp-99",
+          "visit_date": "2026-12-02",
+          "synced_at": "2026-12-02T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "duplicate"
+        },
+        {
+          "visit_id": "hyg-del",
+          "patient_id": "hp-98",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "deleted"
+        },
+        {
+          "visit_id": "hyg-del2",
+          "patient_id": "hp-97",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-del2",
+          "patient_id": "hp-97",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-04T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "deleted"
+        },
+        {
+          "visit_id": "hyg-rep",
+          "patient_id": "hp-1",
+          "visit_date": "2026-12-03",
+          "synced_at": "2026-12-03T10:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "gastroenteritis",
+          "syndrome_group": "gastrointestinal_infection",
+          "dedup_status": "unique"
+        },
+        {
+          "visit_id": "hyg-late",
+          "patient_id": "hp-80",
+          "visit_date": "2026-11-20",
+          "synced_at": "2026-12-06T12:00:00Z",
+          "village_id": "village_no_coords",
+          "lat": null,
+          "lng": null,
+          "condition_id": "upper_respiratory_infection",
+          "syndrome_group": "respiratory_infection",
+          "dedup_status": "unique"
+        }
+      ]
+    }
+  ]
+}
