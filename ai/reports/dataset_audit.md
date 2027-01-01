@@ -2,20 +2,20 @@
 
 - **Dataset:** `data/who_clinical/feverstudyanalnew.dta` (DOI: `10.5281/zenodo.166713`, License: `CC BY 4.0`)
 - **Raw Dimensions:** `1005` patient rows × `749` clinical/lab columns (`17` distinct `finaldiagcat1` labels)
-- **Scoped Subset (5 Target Conditions):** `746` rows before dedup → `649` unique rows (`97` exact duplicates removed before splitting)
-- **Cross-Class Label Collisions:** `16` identical 45-feature vectors appear under multiple conditions (grouped strictly by `feat_key` before splitting so zero collisions leak across train/val/test)
-- **Within-Class 1-Feature Near-Duplicate Pairs:** `357` pairs
+- **Scoped Subset (5 Target Conditions):** `746` rows before dedup → `690` unique rows (`56` exact duplicates removed before splitting)
+- **Cross-Class Label Collisions:** `5` identical 55-feature vectors appear under multiple conditions (grouped strictly by `feat_key` before splitting so zero collisions leak across train/val/test)
+- **Within-Class 1-Feature Near-Duplicate Pairs:** `232` pairs
 - **Age Range:** `2.14` to `131.02` months (pediatric outpatient cohort)
 
 ## Scoped Class Distribution (After Deduplication)
 
 | Condition ID | Total | Train | Val | Held-Out Test |
 |---|---:|---:|---:|---:|
-| `gastroenteritis` | 80 | 52 | 12 | 16 |
-| `malaria` | 102 | 66 | 16 | 20 |
-| `pneumonia_lrti` | 153 | 98 | 24 | 31 |
-| `upper_respiratory_infection` | 265 | 172 | 40 | 53 |
-| `urinary_tract_infection` | 49 | 34 | 6 | 9 |
+| `gastroenteritis` | 82 | 54 | 12 | 16 |
+| `malaria` | 103 | 67 | 15 | 21 |
+| `pneumonia_lrti` | 158 | 102 | 24 | 32 |
+| `upper_respiratory_infection` | 294 | 190 | 44 | 60 |
+| `urinary_tract_infection` | 53 | 35 | 8 | 10 |
 
 ## Feature Missingness & Prevalence (Scoped Subset)
 
@@ -66,3 +66,13 @@
 | `spleen_enlarged` | 0 | 31 | 4.16% |
 | `liver_enlarged` | 0 | 32 | 4.29% |
 | `recent_travel` | 2 | 36 | 4.83% |
+| `age_child_3_to_5yr` | 0 | 114 | 15.28% |
+| `age_5plus_yr` | 0 | 40 | 5.36% |
+| `fever_gt_5_days` | 12 | 11 | 1.47% |
+| `very_fast_breathing` | 0 | 60 | 8.04% |
+| `neck_lymph_nodes` | 0 | 21 | 2.82% |
+| `vomiting_gt_1_day` | 4 | 57 | 7.64% |
+| `chest_auscultation_abnormal` | 0 | 100 | 13.40% |
+| `malaria_rdt_positive` | 0 | 105 | 14.08% |
+| `urine_dipstick_leukocytes` | 283 | 101 | 13.54% |
+| `urine_dipstick_nitrites` | 283 | 32 | 4.29% |

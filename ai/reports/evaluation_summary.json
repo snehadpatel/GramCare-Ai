@@ -1,40 +1,52 @@
 {
   "clean_metrics": {
-    "accuracy": 0.8217,
-    "macro_f1": 0.7376,
-    "weighted_f1": 0.8138,
-    "top3_accuracy": 0.969
+    "accuracy": 0.8921,
+    "macro_f1": 0.878,
+    "weighted_f1": 0.8949,
+    "top3_accuracy": 0.9856
+  },
+  "symp_metrics": {
+    "accuracy": 0.8345,
+    "macro_f1": 0.7804,
+    "weighted_f1": 0.8318,
+    "top3_accuracy": 0.9712
   },
   "unk35_metrics": {
-    "accuracy": 0.6589,
-    "macro_f1": 0.622,
-    "weighted_f1": 0.6884,
-    "top3_accuracy": 0.9302
+    "accuracy": 0.7482,
+    "macro_f1": 0.702,
+    "weighted_f1": 0.7471,
+    "top3_accuracy": 0.9568
   },
   "test_comparison": [
     {
-      "name": "RandomForest_20_d6_leaf10_balanced",
-      "test_clean_accuracy": 0.8217,
-      "test_clean_macro_f1": 0.7376,
-      "test_clean_top3_accuracy": 0.969,
-      "test_unk35_accuracy": 0.6589,
-      "test_unk35_macro_f1": 0.622
+      "name": "RandomForest_60_d8_leaf10_balanced",
+      "test_clean_accuracy": 0.8921,
+      "test_clean_macro_f1": 0.878,
+      "test_clean_top3_accuracy": 0.9856,
+      "test_symp_accuracy": 0.8345,
+      "test_symp_macro_f1": 0.7804,
+      "test_unk35_accuracy": 0.7482,
+      "test_unk35_macro_f1": 0.702
     },
     {
-      "name": "DecisionTree_d5_leaf12_balanced",
-      "test_clean_accuracy": 0.7597,
-      "test_clean_macro_f1": 0.6495,
-      "test_clean_top3_accuracy": 0.9147,
-      "test_unk35_accuracy": 0.5736,
-      "test_unk35_macro_f1": 0.4796
+      "name": "DecisionTree_d6_leaf10_balanced",
+      "test_clean_accuracy": 0.9137,
+      "test_clean_macro_f1": 0.8973,
+      "test_clean_top3_accuracy": 0.9712,
+      "test_symp_accuracy": 0.7842,
+      "test_symp_macro_f1": 0.6954,
+      "test_unk35_accuracy": 0.7122,
+      "test_unk35_macro_f1": 0.6668
     },
     {
       "name": "BernoulliNB_baseline",
-      "test_clean_accuracy": 0.8372,
-      "test_clean_macro_f1": 0.7574,
-      "test_clean_top3_accuracy": 0.969,
-      "test_unk35_accuracy": 0.3798,
-      "test_unk35_macro_f1": 0.3192
+      "test_clean_accuracy": 0.8705,
+      "test_clean_macro_f1": 0.8404,
+      "test_clean_top3_accuracy": 0.9856,
+      "test_symp_accuracy": 0.4676,
+      "test_symp_macro_f1": 0.4458,
+      "test_unk35_accuracy": 0.3381,
+      "test_unk35_macro_f1": 0.2761
     }
   ],
   "abstention_checks": [
@@ -51,7 +63,7 @@
       "status": "insufficient_information",
       "top_condition": null,
       "top_score": null,
-      "assessed_count": 45,
+      "assessed_count": 55,
       "present_count": 0
     },
     {
@@ -73,16 +85,16 @@
     {
       "case": "single_nonspecific_fever",
       "status": "uncertain",
-      "top_condition": "urinary_tract_infection",
-      "top_score": 0.356468,
+      "top_condition": "upper_respiratory_infection",
+      "top_score": 0.298358,
       "assessed_count": 4,
       "present_count": 1
     },
     {
       "case": "conflicting_multi_system",
       "status": "ok",
-      "top_condition": "gastroenteritis",
-      "top_score": 0.463435,
+      "top_condition": "pneumonia_lrti",
+      "top_score": 0.449965,
       "assessed_count": 5,
       "present_count": 5
     }

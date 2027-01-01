@@ -3,33 +3,33 @@
   "source_dataset": "Zenodo 10.5281/zenodo.166713 (feverstudyanalnew.dta)",
   "raw_total_rows": 1005,
   "scoped_rows_before_dedup": 746,
-  "scoped_rows_after_dedup": 649,
-  "unique_feature_vectors": 633,
-  "cross_class_feature_collisions": 16,
+  "scoped_rows_after_dedup": 690,
+  "unique_feature_vectors": 685,
+  "cross_class_feature_collisions": 5,
   "splits": {
-    "train_rows": 422,
-    "val_rows": 98,
-    "test_rows": 129,
+    "train_rows": 448,
+    "val_rows": 103,
+    "test_rows": 139,
     "train_class_counts": {
-      "upper_respiratory_infection": 172,
-      "pneumonia_lrti": 98,
-      "malaria": 66,
-      "gastroenteritis": 52,
-      "urinary_tract_infection": 34
+      "upper_respiratory_infection": 190,
+      "pneumonia_lrti": 102,
+      "malaria": 67,
+      "gastroenteritis": 54,
+      "urinary_tract_infection": 35
     },
     "val_class_counts": {
-      "upper_respiratory_infection": 40,
+      "upper_respiratory_infection": 44,
       "pneumonia_lrti": 24,
-      "malaria": 16,
+      "malaria": 15,
       "gastroenteritis": 12,
-      "urinary_tract_infection": 6
+      "urinary_tract_infection": 8
     },
     "test_class_counts": {
-      "upper_respiratory_infection": 53,
-      "pneumonia_lrti": 31,
-      "malaria": 20,
+      "upper_respiratory_infection": 60,
+      "pneumonia_lrti": 32,
+      "malaria": 21,
       "gastroenteritis": 16,
-      "urinary_tract_infection": 9
+      "urinary_tract_infection": 10
     }
   }
 }

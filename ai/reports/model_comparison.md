@@ -2,28 +2,29 @@
 
 ## 1. Validation & 5-Fold CV Generalization Comparison (All Candidates)
 
-| Candidate | Family | CV5 Train F1 | CV5 Val F1 | CV5 F1 Gap | Val Clean Macro-F1 | Val 35%-Unk F1 | m2cgen Dart? | Dart Size (KB) |
-|---|---|---:|---:|---:|---:|---:|:---:|---:|
-| `BernoulliNB_baseline` | NaiveBayes | 0.7436 | 0.6423 | 0.1013 | 0.5900 | 0.2152 | No | — |
-| `LogisticRegression_C02_balanced` | Linear | 0.7635 | 0.7003 | 0.0632 | 0.6593 | 0.4434 | Yes | 7.60 |
-| `DecisionTree_d5_leaf12_balanced` | DecisionTree | 0.7624 | 0.7041 | 0.0582 | 0.6462 | 0.5520 | Yes | 3.99 |
-| `DecisionTree_d6_leaf10_balanced` | DecisionTree | 0.7769 | 0.6961 | 0.0807 | 0.5808 | 0.4457 | Yes | 6.62 |
-| `RandomForest_20_d5_leaf12_balanced` | RandomForest | 0.7799 | 0.7197 | 0.0602 | 0.6496 | 0.4841 | Yes | 69.69 |
-| `RandomForest_20_d6_leaf10_balanced` | RandomForest | 0.7924 | 0.7372 | 0.0552 | 0.6552 | 0.5442 | Yes | 106.69 |
-| `RandomForest_20_d6_leaf12_balanced` | RandomForest | 0.7860 | 0.7314 | 0.0546 | 0.6427 | 0.5182 | Yes | 99.86 |
-| `RandomForest_25_d6_leaf10_ccp003` | RandomForest | 0.7844 | 0.7334 | 0.0510 | 0.6489 | 0.5413 | Yes | 71.59 |
+| Candidate | Family | CV5 Train F1 | CV5 Val F1 | CV5 F1 Gap | CV5 Symp-Only F1 | Val Hybrid F1 | Val 35%-Unk F1 | m2cgen Dart? | Dart Size (KB) |
+|---|---|---:|---:|---:|---:|---:|---:|:---:|---:|
+| `BernoulliNB_baseline` | NaiveBayes | 0.8615 | 0.8110 | 0.0505 | 0.5155 | 0.7636 | 0.4037 | No | — |
+| `LogisticRegression_C05_balanced` | Linear | 0.9020 | 0.8645 | 0.0375 | 0.6902 | 0.8539 | 0.6987 | Yes | 9.22 |
+| `DecisionTree_d6_leaf10_balanced` | DecisionTree | 0.8977 | 0.8467 | 0.0510 | 0.6529 | 0.8456 | 0.7276 | Yes | 4.36 |
+| `ExtraTrees_60_d8_leaf10_balanced` | ExtraTrees | 0.9253 | 0.8775 | 0.0478 | 0.7602 | 0.8586 | 0.7757 | Yes | 842.09 |
+| `RandomForest_40_d7_leaf10_balanced` | RandomForest | 0.8998 | 0.8597 | 0.0402 | 0.7497 | 0.8650 | 0.8078 | Yes | 278.16 |
+| `RandomForest_60_d7_leaf10_balanced` | RandomForest | 0.9030 | 0.8633 | 0.0397 | 0.7478 | 0.8714 | 0.7929 | Yes | 424.91 |
+| `RandomForest_60_d8_leaf10_balanced` | RandomForest | 0.9117 | 0.8685 | 0.0433 | 0.7627 | 0.8881 | 0.8175 | Yes | 554.49 |
+| `RandomForest_60_d7_leaf12_balanced` | RandomForest | 0.8988 | 0.8598 | 0.0391 | 0.7519 | 0.8792 | 0.8161 | Yes | 408.61 |
+| `RandomForest_80_d8_leaf12_balanced` | RandomForest | 0.9083 | 0.8665 | 0.0418 | 0.7596 | 0.9230 | 0.7842 | Yes | 678.99 |
 
 ## 2. Final Held-Out Test Comparison (Selected vs Baselines)
 
-| Model | Test Clean Acc | Test Clean Macro-F1 | Test Top-3 Acc | Test 35%-Unknown Acc | Test 35%-Unknown Macro-F1 |
-|---|---:|---:|---:|---:|---:|
-| `RandomForest_20_d6_leaf10_balanced` | 0.8217 | 0.7376 | 0.9690 | 0.6589 | 0.6220 |
-| `DecisionTree_d5_leaf12_balanced` | 0.7597 | 0.6495 | 0.9147 | 0.5736 | 0.4796 |
-| `BernoulliNB_baseline` | 0.8372 | 0.7574 | 0.9690 | 0.3798 | 0.3192 |
+| Model | Test Hybrid Acc | Test Hybrid F1 | Test Top-3 Acc | Test Symp-Only Acc | Test Symp-Only F1 | Test 35%-Unk F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| `RandomForest_60_d8_leaf10_balanced` | 0.8921 | 0.8780 | 0.9856 | 0.8345 | 0.7804 | 0.7020 |
+| `DecisionTree_d6_leaf10_balanced` | 0.9137 | 0.8973 | 0.9712 | 0.7842 | 0.6954 | 0.6668 |
+| `BernoulliNB_baseline` | 0.8705 | 0.8404 | 0.9856 | 0.4676 | 0.4458 | 0.2761 |
 
 ## 3. Selection Rationale
 
-- **Selected Model:** `RandomForest_20_d6_leaf10_balanced` (`RandomForestClassifier`).
-- **Why not `BernoulliNB_baseline`?** `BernoulliNB` cannot be transpiled by `m2cgen` to Dart and degrades sharply when unknown/null features (`0.5`) are present.
-- **Why not a single Decision Tree?** While ultra-compact (`7–19 KB`), a single tree has higher variance on small real clinical datasets (`n=415` train encounters).
-- **Why `RandomForest_20_d6_leaf10_balanced` wins:** Combines class-balanced weighting for minority conditions (`malaria`, `urinary_tract_infection`), strong top-3 differential coverage, zero-dependency `m2cgen` Dart export (`106.69 KB` `< 1 MB`), and faithful leave-one-symptom-out explanations.
+- **Selected Model:** `RandomForest_60_d8_leaf10_balanced` (`RandomForestClassifier`).
+- **Why not `BernoulliNB_baseline`?** `BernoulliNB` cannot be transpiled by `m2cgen` to Dart and collapses when CHW rapid tests or symptoms are unassessed (`0.5`).
+- **Why not a single Decision Tree?** Higher variance and much lower symptom-only fallback Macro-F1 (`0.6529`) on real pediatric encounters.
+- **Why `RandomForest_60_d8_leaf10_balanced` wins:** Combines regularized depth-8 leaf-10 ensembles (`cv5_macro_f1_gap = 0.0433`), high recall when CHW rapid tests are available, resilient symptom-only fallback, zero-dependency `m2cgen` Dart export (`554.49 KB` `< 1 MB`), and deterministic WHO-IMCI safety screening alerts.

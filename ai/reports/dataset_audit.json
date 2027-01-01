@@ -24,36 +24,36 @@
     "gastroamoeba": 2
   },
   "scoped_rows_before_dedup": 746,
-  "exact_duplicates_on_selected_features": 97,
-  "scoped_rows_after_dedup": 649,
-  "cross_class_exact_feature_collisions": 16,
-  "within_class_1bit_near_duplicate_pairs": 357,
+  "exact_duplicates_on_selected_features": 56,
+  "scoped_rows_after_dedup": 690,
+  "cross_class_exact_feature_collisions": 5,
+  "within_class_1bit_near_duplicate_pairs": 232,
   "age_months_min": 2.14,
   "age_months_max": 131.02,
   "splits": {
-    "train_rows": 422,
-    "val_rows": 98,
-    "test_rows": 129,
+    "train_rows": 448,
+    "val_rows": 103,
+    "test_rows": 139,
     "train_class_counts": {
-      "upper_respiratory_infection": 172,
-      "pneumonia_lrti": 98,
-      "malaria": 66,
-      "gastroenteritis": 52,
-      "urinary_tract_infection": 34
+      "upper_respiratory_infection": 190,
+      "pneumonia_lrti": 102,
+      "malaria": 67,
+      "gastroenteritis": 54,
+      "urinary_tract_infection": 35
     },
     "val_class_counts": {
-      "upper_respiratory_infection": 40,
+      "upper_respiratory_infection": 44,
       "pneumonia_lrti": 24,
-      "malaria": 16,
+      "malaria": 15,
       "gastroenteritis": 12,
-      "urinary_tract_infection": 6
+      "urinary_tract_infection": 8
     },
     "test_class_counts": {
-      "upper_respiratory_infection": 53,
-      "pneumonia_lrti": 31,
-      "malaria": 20,
+      "upper_respiratory_infection": 60,
+      "pneumonia_lrti": 32,
+      "malaria": 21,
       "gastroenteritis": 16,
-      "urinary_tract_infection": 9
+      "urinary_tract_infection": 10
     }
   },
   "feature_frequencies": [
@@ -371,6 +371,76 @@
       "missing_count": 2,
       "present_count": 36,
       "present_pct": 4.83
+    },
+    {
+      "feature_id": "age_child_3_to_5yr",
+      "source_column": "age_child_3_to_5yr",
+      "missing_count": 0,
+      "present_count": 114,
+      "present_pct": 15.28
+    },
+    {
+      "feature_id": "age_5plus_yr",
+      "source_column": "age_5plus_yr",
+      "missing_count": 0,
+      "present_count": 40,
+      "present_pct": 5.36
+    },
+    {
+      "feature_id": "fever_gt_5_days",
+      "source_column": "fever_gt_5_days",
+      "missing_count": 12,
+      "present_count": 11,
+      "present_pct": 1.47
+    },
+    {
+      "feature_id": "very_fast_breathing",
+      "source_column": "veryfastbreath",
+      "missing_count": 0,
+      "present_count": 60,
+      "present_pct": 8.04
+    },
+    {
+      "feature_id": "neck_lymph_nodes",
+      "source_column": "lymphneck",
+      "missing_count": 0,
+      "present_count": 21,
+      "present_pct": 2.82
+    },
+    {
+      "feature_id": "vomiting_gt_1_day",
+      "source_column": "vomiting_gt_1_day",
+      "missing_count": 4,
+      "present_count": 57,
+      "present_pct": 7.64
+    },
+    {
+      "feature_id": "chest_auscultation_abnormal",
+      "source_column": "chestausc01",
+      "missing_count": 0,
+      "present_count": 100,
+      "present_pct": 13.4
+    },
+    {
+      "feature_id": "malaria_rdt_positive",
+      "source_column": "malaria_rdt_positive",
+      "missing_count": 0,
+      "present_count": 105,
+      "present_pct": 14.08
+    },
+    {
+      "feature_id": "urine_dipstick_leukocytes",
+      "source_column": "urine_dipstick_leukocytes",
+      "missing_count": 283,
+      "present_count": 101,
+      "present_pct": 13.54
+    },
+    {
+      "feature_id": "urine_dipstick_nitrites",
+      "source_column": "urine_dipstick_nitrites",
+      "missing_count": 283,
+      "present_count": 32,
+      "present_pct": 4.29
     }
   ]
 }
