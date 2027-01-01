@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "model_version": "gramcare-symptoms-v1.2",
+  "status": "ok",
+  "possible_conditions": [
+    {
+      "condition_id": "pneumonia_lrti",
+      "label": "Pneumonia / Lower Respiratory Infection",
+      "syndrome_group": "respiratory_infection",
+      "score": 0.669055
+    },
+    {
+      "condition_id": "malaria",
+      "label": "Malaria (Suspected Febrile Illness)",
+      "syndrome_group": "vector_borne_febrile",
+      "score": 0.120426
+    },
+    {
+      "condition_id": "upper_respiratory_infection",
+      "label": "Upper Respiratory Tract Infection (URTI)",
+      "syndrome_group": "respiratory_infection",
+      "score": 0.098956
+    }
+  ],
+  "contributing_symptoms": [
+    "fast_breathing_who_imci",
+    "chest_indrawing",
+    "breathing_difficulty",
+    "cough",
+    "age_child_1_to_3yr"
+  ],
+  "contributing_symptom_details": [
+    {
+      "feature_id": "fast_breathing_who_imci",
+      "label": "Fast Breathing (WHO IMCI)",
+      "marginal_score_delta": 0.209247
+    },
+    {
+      "feature_id": "chest_indrawing",
+      "label": "Lower Chest Wall Indrawing",
+      "marginal_score_delta": 0.137703
+    },
+    {
+      "feature_id": "breathing_difficulty",
+      "label": "Breathing Difficulty",
+      "marginal_score_delta": 0.041164
+    },
+    {
+      "feature_id": "cough",
+      "label": "Cough",
+      "marginal_score_delta": 0.034732
+    },
+    {
+      "feature_id": "age_child_1_to_3yr",
+      "label": "Age: Young Child (1\u20133 Years)",
+      "marginal_score_delta": 0.033683
+    }
+  ],
+  "score_type": "uncalibrated_model_score",
+  "assessed_symptom_count": 14,
+  "present_symptom_count": 9,
+  "notice": "AI-assisted possible conditions only; not a medical diagnosis."
+}

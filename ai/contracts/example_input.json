@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "symptoms": {
+    "fever": 1,
+    "high_fever_38_5c": 1,
+    "cough": 1,
+    "cough_gt_3_days": 1,
+    "breathing_difficulty": 1,
+    "fast_breathing_who_imci": 1,
+    "chest_indrawing": 1,
+    "runny_nose": 0,
+    "diarrhea": 0,
+    "vomiting": 0,
+    "painful_urination": 0,
+    "age_infant_under_1yr": 0,
+    "age_child_1_to_3yr": 1,
+    "is_male": 1
+  }
+}
